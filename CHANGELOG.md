@@ -7,6 +7,50 @@
 -->
 
 <!-- towncrier release notes start -->
+## 2.0.0a6 (2026-11-30)
+
+### Backend
+
+
+#### New features:
+
+- Add the Country and Since fields to the Case Study content type. Country offers every country, as the address of an organization does, and feeds the same `country` index, so the country facet now lists the countries of case studies too. Since records the date the project started using Plone and is indexed in `start`. @ericof [#49](https://github.com/collective/collective.casestudy/issues/49)
+
+
+#### Bug fixes:
+
+- Upgrade steps 2500 and 2600 keep the vocabulary records as they are. They import only the querystring fields, instead of the whole registry step that reset the vocabularies to the package defaults. @ericof [#47](https://github.com/collective/collective.casestudy/issues/47)
+
+
+#### Internal:
+
+- Upgrade plonegovbr.socialmedia to 3.1.0. @ericof [#45](https://github.com/collective/collective.casestudy/issues/45)
+
+
+
+### Frontend
+
+
+#### Feature
+
+- Show the country and the start date ("Since") of a case study in the Case Study Metadata block. The new `config.settings.casestudy` setting controls the block: `metadata.order` lists its sections in display order, and a section left out of it is hidden; `metadata.startFormat` shows the start date as a `year` (the default) or as the whole `date`. `metadata.organizationsDisplay` and `metadata.providersDisplay` show organizations and providers by their `logo` (the default, falling back to the name) or always by `name`. @ericof [#49](https://github.com/collective/collective.casestudy/issues/49)
+- Show the case studies of an organization as cards: a white panel with a rounded border and a shadow, the screenshot running to its edges, the text in a padded body below, and a lift on hover and keyboard focus. Every value is a `--case-study-card-*` token. The screenshot is now cropped to `--case-study-image-aspect-ratio` (16 / 10), which replaces `--case-study-image-max-height`. @ericof 
+
+
+#### Internal
+
+- Upgrade @plonegovbr/volto-social-media to 3.1.0, which documents the Follow Us block and reads its form from the block configuration. @ericof [#45](https://github.com/collective/collective.casestudy/issues/45)
+- Show the images in Storybook. The stories pointed at made-up URLs on a demo site, which never returned an image; they now use screenshots and a logo that Storybook serves from `/fixtures`. @ericof 
+
+
+
+### Project
+
+No significant changes.
+
+
+
+
 ## 2.0.0a5 (2026-10-30)
 
 ### Backend

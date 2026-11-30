@@ -9,6 +9,23 @@
 
 <!-- towncrier release notes start -->
 
+## 2.0.0a6 (2026-11-30)
+
+
+### New features:
+
+- Add the Country and Since fields to the Case Study content type. Country offers every country, as the address of an organization does, and feeds the same `country` index, so the country facet now lists the countries of case studies too. Since records the date the project started using Plone and is indexed in `start`. @ericof [#49](https://github.com/collective/collective.casestudy/issues/49)
+
+
+### Bug fixes:
+
+- Upgrade steps 2500 and 2600 keep the vocabulary records as they are. They import only the querystring fields, instead of the whole registry step that reset the vocabularies to the package defaults. @ericof [#47](https://github.com/collective/collective.casestudy/issues/47)
+
+
+### Internal:
+
+- Upgrade plonegovbr.socialmedia to 3.1.0. @ericof [#45](https://github.com/collective/collective.casestudy/issues/45)
+
 ## 2.0.0a5 (2026-10-30)
 
 No significant changes.

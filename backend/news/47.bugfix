@@ -1,1 +1,0 @@
-Upgrade steps 2500 and 2600 keep the vocabulary records as they are. They import only the querystring fields, instead of the whole registry step that reset the vocabularies to the package defaults. @ericof
