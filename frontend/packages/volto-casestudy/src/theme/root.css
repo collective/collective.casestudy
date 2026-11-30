@@ -34,8 +34,20 @@
   --case-study-card-min-width: 260px;
   --case-study-card-gap: 1.5em;
   --case-study-link-gap: 0.5em;
-  --case-study-image-max-height: 180px;
+  --case-study-image-aspect-ratio: 16 / 10;
   --case-study-description-lines: 3;
+  --case-study-card-padding: 1em 1.25em 1.25em;
+  --case-study-card-background-color: #ffffff;
+  --case-study-card-image-background-color: #eeeeee;
+  --case-study-card-color: #222222;
+  --case-study-card-description-color: #555555;
+  --case-study-card-title-font-size: 1.1em;
+  --case-study-card-border: 1px solid rgb(0 0 0 / 8%);
+  --case-study-card-radius: 8px;
+  --case-study-card-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+  --case-study-card-shadow-hover: 0 8px 20px rgb(0 0 0 / 18%);
+  --case-study-card-lift: -3px;
+  --case-study-card-focus-outline: 2px solid #007bc1;
 
   /* Case study metadata block. The full layout spans the container, image
      first and centred rows of info boxes below; compact is the narrow
