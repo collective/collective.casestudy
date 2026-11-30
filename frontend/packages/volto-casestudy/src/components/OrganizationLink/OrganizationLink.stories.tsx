@@ -23,11 +23,11 @@ const ACME_WITH_LOGO = {
     preview_image_link: [
       {
         'content-type': 'image/png',
-        download: '@@images/image-300.png',
-        filename: 'acme.png',
-        width: 300,
-        height: 120,
-        base_path: '/en/logos/acme',
+        download: 'logo-plone-foundation.png',
+        filename: 'logo-plone-foundation.png',
+        width: 600,
+        height: 131,
+        base_path: '/fixtures',
         scales: {},
       },
     ],

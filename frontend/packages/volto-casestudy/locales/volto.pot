@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Plone\n"
-"POT-Creation-Date: 2026-10-02T15:12:23.773Z\n"
+"POT-Creation-Date: 2026-11-30T12:51:32.039Z\n"
 "Last-Translator: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Language-Team: Plone i18n <plone-i18n@lists.sourceforge.net>\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -118,6 +118,11 @@ msgstr ""
 msgid "Source Organization"
 msgstr ""
 
+#. Default: "Country"
+#: components/InfoBlocks/CountryInfo/CountryInfo
+msgid "case_study_country"
+msgstr ""
+
 #. Default: "Organizations"
 #: components/Blocks/CaseStudyMetadata/View
 msgid "case_study_organizations"
@@ -126,6 +131,11 @@ msgstr ""
 #. Default: "Providers"
 #: components/Blocks/CaseStudyMetadata/View
 msgid "case_study_providers"
+msgstr ""
+
+#. Default: "Since"
+#: components/InfoBlocks/SinceInfo/SinceInfo
+msgid "case_study_since"
 msgstr ""
 
 #. Default: "Usage"

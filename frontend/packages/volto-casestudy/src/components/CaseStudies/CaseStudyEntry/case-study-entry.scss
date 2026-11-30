@@ -1,24 +1,79 @@
-.case-study-link {
+// A card: the screenshot bleeds to the edges, the text sits in a padded body
+// below it. Every value is a `--case-study-card-*` token in theme/root.css.
+
+.case-study {
+  // Grid items stretch to the tallest card in their row; pass that height on
+  // to the link so every card in a row ends on the same line.
   display: flex;
-  height: 100%;
-  flex-direction: column;
-  gap: var(--case-study-link-gap);
-  text-decoration: none;
 }
 
-.case-study-image img {
-  display: block;
+.case-study-link {
+  display: flex;
+  overflow: hidden;
   width: 100%;
-  height: auto;
-  // Screenshots arrive at whatever aspect ratio the site had; crop to a
-  // common one so a row of cards lines up.
-  max-height: var(--case-study-image-max-height);
-  object-fit: cover;
+  flex-direction: column;
+  border: var(--case-study-card-border);
+  border-radius: var(--case-study-card-radius);
+  background-color: var(--case-study-card-background-color);
+  box-shadow: var(--case-study-card-shadow);
+  color: var(--case-study-card-color);
+  text-decoration: none;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    box-shadow: var(--case-study-card-shadow-hover);
+    color: var(--case-study-card-color);
+    transform: translateY(var(--case-study-card-lift));
+  }
+
+  &:focus-visible {
+    outline: var(--case-study-card-focus-outline);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+}
+
+.case-study-image {
+  display: block;
+  border-bottom: var(--case-study-card-border);
+  background-color: var(--case-study-card-image-background-color);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    // Screenshots arrive at whatever aspect ratio the site had; crop to a
+    // common one, from the top, so a row of cards lines up.
+    aspect-ratio: var(--case-study-image-aspect-ratio);
+    object-fit: cover;
+    object-position: top;
+  }
+}
+
+.case-study-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--case-study-card-padding);
+  gap: var(--case-study-link-gap);
 }
 
 .case-study-title {
   display: block;
+  font-size: var(--case-study-card-title-font-size);
   font-weight: bold;
+  line-height: 1.3;
 }
 
 .case-study-description {
@@ -27,5 +82,6 @@
   // Plone's `description` is already the short one, but nothing stops an
   // editor writing a paragraph -- clamp rather than truncate the text.
   -webkit-box-orient: vertical;
+  color: var(--case-study-card-description-color);
   -webkit-line-clamp: var(--case-study-description-lines);
 }

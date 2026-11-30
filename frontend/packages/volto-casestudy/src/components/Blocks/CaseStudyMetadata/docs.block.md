@@ -2,11 +2,13 @@
 block: case_study_metadata
 ---
 
-Shows the details of a case study in an aside: its preview image, organizations, providers, industry, usages, versions, website, and subjects.
+Shows the details of a case study in an aside: its preview image, organizations, providers, industry, country, start date ("Since"), usages, versions, website, and subjects.
 
 The block stores none of these details. It reads them from a case study when it renders, so to change what it shows, change the case study. With no `case_study_source`, that is the content item the block is on. A section without a value is left out, and if the source can't be read, the block shows nothing.
 
 The block chooser offers this block only on `CaseStudy` items.
+
+Which details appear, and in what order, is a site setting, not a block field: `config.settings.casestudy.metadata.order` lists the sections, and a section left out of it is never shown. `config.settings.casestudy.metadata.startFormat` shows the start date as a `year` (the default) or as the whole `date`. `organizationsDisplay` and `providersDisplay` show each organization or provider by its `logo` (the default; one without a logo shows its name) or always by its `name`.
 
 ### Fields
 

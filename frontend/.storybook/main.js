@@ -65,6 +65,10 @@ module.exports = {
     '../packages/**/*.mdx',
     '../packages/**/*.stories.@(js|jsx|ts|tsx)',
   ],
+  // Images the stories render. A story's image is `<@id or base_path>/<download>`,
+  // so the stories point both at `/fixtures` and the file name. Served by
+  // Storybook alone: nothing here ships with the add-on.
+  staticDirs: [{ from: './fixtures', to: '/fixtures' }],
   addons: [
     '@storybook/addon-links',
     '@storybook/addon-essentials',

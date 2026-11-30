@@ -23,11 +23,11 @@ function caseStudy(
           preview_image_link: [
             {
               'content-type': 'image/png',
-              download: '@@images/image.png',
-              filename: `${id}.png`,
-              width: 800,
-              height: 600,
-              base_path: `/en/screenshots/${id}`,
+              download: 'screenshot-plone-org.png',
+              filename: 'screenshot-plone-org.png',
+              width: 1200,
+              height: 675,
+              base_path: '/fixtures',
               scales: {},
             },
           ],

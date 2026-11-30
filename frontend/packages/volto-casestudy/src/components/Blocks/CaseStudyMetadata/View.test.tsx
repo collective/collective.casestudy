@@ -1,7 +1,8 @@
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { render } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import Wrapper from '@plone/volto/storybook';
+import config from '@plone/volto/registry';
 import { CaseStudyMetadataView } from './View';
 import type { CaseStudyMetadataData } from './index';
 import type { CaseStudy, OrganizationSummary } from '../../../types/content';
@@ -11,6 +12,8 @@ vi.mock('react-intl', () => ({
   useIntl: () => ({
     formatMessage: ({ defaultMessage }: { defaultMessage: string }) =>
       defaultMessage,
+    formatDate: (date: Date, options: Intl.DateTimeFormatOptions) =>
+      new Intl.DateTimeFormat('en', options).format(date),
   }),
   // `Wrapper` needs one; the mocked `formatMessage` above does the rest.
   IntlProvider: ({ children }: { children: ReactNode }) => children,
@@ -29,6 +32,25 @@ function organization(id: string, title: string): OrganizationSummary {
   } as unknown as OrganizationSummary;
 }
 
+function withLogo(item: OrganizationSummary): OrganizationSummary {
+  return {
+    ...item,
+    image_field: 'preview_image_link',
+    image_scales: {
+      preview_image_link: [
+        {
+          'content-type': 'image/png',
+          download: '@@images/image.png',
+          width: 600,
+          height: 131,
+          base_path: '/logos/acme',
+          scales: {},
+        },
+      ],
+    },
+  } as unknown as OrganizationSummary;
+}
+
 const BLOCK_DATA = { '@type': 'case_study_metadata' };
 
 const baseContent = {
@@ -40,6 +62,8 @@ const baseContent = {
   preview_image_link: null,
   preview_caption_link: null,
   industry: null,
+  country: null,
+  start: null,
   usages: [],
   versions: [],
   organizations: [],
@@ -235,6 +259,8 @@ describe('CaseStudyMetadataView', () => {
         organizations: [organization('acme', 'Acme Inc.')],
         providers: [organization('agency', 'An Agency')],
         industry: { token: 'ngo', title: 'NGO' },
+        country: { token: 'US', title: 'United States' },
+        start: '2023-10-01',
         usages: [{ token: 'portal', title: 'Portal' }],
         versions: [{ token: '6.0', title: 'Plone 6.0' }],
         remoteUrl: 'https://plone.org',
@@ -247,6 +273,8 @@ describe('CaseStudyMetadataView', () => {
         'Organizations',
         'Providers',
         'Industry',
+        'Country',
+        'Since',
         'Usage',
         'Versions',
         'Website',
@@ -256,6 +284,8 @@ describe('CaseStudyMetadataView', () => {
         'organizations',
         'providers',
         'industry',
+        'country',
+        'start',
         'usages',
         'versions',
         'website',
@@ -271,6 +301,113 @@ describe('CaseStudyMetadataView', () => {
     it('renders no boxes for empty sections', () => {
       const { container } = renderView({});
       expect(container.querySelectorAll('.metadata-box')).toHaveLength(0);
+    });
+  });
+  describe('config.settings.casestudy', () => {
+    const FULL = {
+      industry: { token: 'ngo', title: 'NGO' },
+      country: { token: 'US', title: 'United States' },
+      start: '2023-10-01',
+      remoteUrl: 'https://plone.org',
+    } as Partial<CaseStudy>;
+    const saved = config.settings.casestudy;
+
+    afterEach(() => {
+      config.settings.casestudy = saved;
+    });
+
+    const boxIds = (container: HTMLElement) =>
+      Array.from(container.querySelectorAll('.metadata-boxes > .info-box')).map(
+        (box) =>
+          ['industry', 'country', 'start', 'website'].find((id) =>
+            box.classList.contains(id),
+          ),
+      );
+
+    it('renders the country and the start year by default', () => {
+      delete config.settings.casestudy;
+      const { container } = renderView(FULL);
+      expect(container.querySelector('.country-info')?.textContent).toContain(
+        'United States',
+      );
+      expect(container.querySelector('.start-info time')?.textContent).toBe(
+        '2023',
+      );
+    });
+
+    it('shows the whole start date when configured', () => {
+      config.settings.casestudy = { metadata: { startFormat: 'date' } };
+      const { container } = renderView(FULL);
+      expect(container.querySelector('.start-info time')?.textContent).toBe(
+        'October 1, 2023',
+      );
+    });
+
+    it('renders the sections in the configured order', () => {
+      config.settings.casestudy = {
+        metadata: { order: ['website', 'start', 'country', 'industry'] },
+      };
+      const { container } = renderView(FULL);
+      expect(boxIds(container)).toEqual([
+        'website',
+        'start',
+        'country',
+        'industry',
+      ]);
+    });
+
+    it('hides a section left out of the order', () => {
+      config.settings.casestudy = {
+        metadata: { order: ['industry', 'start', 'website'] },
+      };
+      const { container } = renderView(FULL);
+      expect(container.querySelector('.country-info')).toBeNull();
+      expect(boxIds(container)).toEqual(['industry', 'start', 'website']);
+    });
+
+    describe('organizations and providers', () => {
+      const RELATED = {
+        organizations: [withLogo(organization('acme', 'Acme Inc.'))],
+        providers: [withLogo(organization('agency', 'An Agency'))],
+      } as Partial<CaseStudy>;
+      const logo = (container: HTMLElement, section: string) =>
+        container.querySelector(`.${section}-info img.organization-logo`);
+      const linkText = (container: HTMLElement, section: string) =>
+        container.querySelector(`.${section}-info a.organization-link`)
+          ?.textContent;
+
+      it('shows the logos by default', () => {
+        delete config.settings.casestudy;
+        const { container } = renderView(RELATED);
+        expect(logo(container, 'organizations')).not.toBeNull();
+        expect(logo(container, 'providers')).not.toBeNull();
+      });
+
+      it('shows organizations by name when configured', () => {
+        config.settings.casestudy = {
+          metadata: { organizationsDisplay: 'name' },
+        };
+        const { container } = renderView(RELATED);
+        expect(logo(container, 'organizations')).toBeNull();
+        expect(linkText(container, 'organizations')).toBe('Acme Inc.');
+        expect(logo(container, 'providers')).not.toBeNull();
+      });
+
+      it('shows providers by name when configured', () => {
+        config.settings.casestudy = { metadata: { providersDisplay: 'name' } };
+        const { container } = renderView(RELATED);
+        expect(logo(container, 'providers')).toBeNull();
+        expect(linkText(container, 'providers')).toBe('An Agency');
+        expect(logo(container, 'organizations')).not.toBeNull();
+      });
+    });
+
+    it('ignores unknown sections in the order', () => {
+      config.settings.casestudy = {
+        metadata: { order: ['weather', 'country'] },
+      };
+      const { container } = renderView(FULL);
+      expect(boxIds(container)).toEqual(['country']);
     });
   });
 });

@@ -10,27 +10,27 @@ import type {
 } from '../../../types/content';
 
 const PREVIEW_IMAGE = {
-  '@id': 'https://6.demo.plone.org/en/company-1',
+  '@id': '/fixtures',
   '@type': 'Image',
   UID: 'preview-uid',
   description: '',
   image_field: 'image',
   review_state: 'published',
-  title: 'Office',
+  title: 'Screenshot',
   image_scales: {
     image: [
       {
         'content-type': 'image/png',
-        download: '@@images/image.png',
-        filename: 'office.png',
+        download: 'screenshot-diracom.png',
+        filename: 'screenshot-diracom.png',
         width: 1200,
-        height: 800,
-        size: 12345,
+        height: 604,
+        size: 233792,
         scales: {
           preview: {
-            download: '@@images/image-400.png',
+            download: 'screenshot-diracom.png',
             width: 400,
-            height: 267,
+            height: 201,
           },
         },
       },

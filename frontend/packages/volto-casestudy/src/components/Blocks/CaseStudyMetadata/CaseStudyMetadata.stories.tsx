@@ -10,7 +10,7 @@ import type {
 } from '../../../types/content';
 
 const PREVIEW_IMAGE = {
-  '@id': 'https://6.demo.plone.org/en/welcome-to-plone-6',
+  '@id': '/fixtures',
   '@type': 'Image',
   UID: 'preview-uid',
   description: '',
@@ -21,16 +21,16 @@ const PREVIEW_IMAGE = {
     image: [
       {
         'content-type': 'image/png',
-        download: '@@images/image.png',
-        filename: 'shot.png',
+        download: 'screenshot-plone-org.png',
+        filename: 'screenshot-plone-org.png',
         width: 1200,
-        height: 800,
-        size: 12345,
+        height: 675,
+        size: 342937,
         scales: {
           preview: {
-            download: '@@images/image-400.png',
+            download: 'screenshot-plone-org.png',
             width: 400,
-            height: 267,
+            height: 225,
           },
         },
       },
@@ -65,6 +65,8 @@ const baseContent = {
   preview_image_link: null,
   preview_caption_link: null,
   industry: { token: 'ngo', title: 'Non-government organization (NGO)' },
+  country: { token: 'US', title: 'United States' },
+  start: '2023-10-01',
   usages: [{ token: 'portal', title: 'Portal' }],
   versions: [{ token: '6.0', title: 'Plone 6.0' }],
   organizations: [],
