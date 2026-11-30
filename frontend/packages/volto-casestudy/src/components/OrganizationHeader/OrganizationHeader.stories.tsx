@@ -6,7 +6,7 @@ import OrganizationHeader from './OrganizationHeader';
 import type { Organization, PreviewImageLink } from '../../types/content';
 
 const LOGO = {
-  '@id': 'https://6.demo.plone.org/en/logos/acme',
+  '@id': '/fixtures',
   '@type': 'Image',
   UID: 'logo-uid',
   title: 'Acme logo',
@@ -17,10 +17,10 @@ const LOGO = {
     image: [
       {
         'content-type': 'image/png',
-        download: '@@images/image-300.png',
-        filename: 'acme.png',
-        width: 300,
-        height: 120,
+        download: 'logo-plone-foundation.png',
+        filename: 'logo-plone-foundation.png',
+        width: 600,
+        height: 131,
         scales: {},
       },
     ],

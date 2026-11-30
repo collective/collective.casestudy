@@ -1,0 +1,1 @@
+Show the images in Storybook. The stories pointed at made-up URLs on a demo site, which never returned an image; they now use screenshots and a logo that Storybook serves from `/fixtures`. @ericof
