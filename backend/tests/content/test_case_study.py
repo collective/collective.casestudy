@@ -1,7 +1,11 @@
 from . import ROLES
 from collective.casestudy.content.case_study import CaseStudy
+from collective.casestudy.content.case_study import ICaseStudy
+from DateTime import DateTime
+from datetime import date
 from plone import api
 from plone.dexterity.fti import DexterityFTI
+from zope import schema
 from zope.component import createObject
 
 import pytest
@@ -126,6 +130,56 @@ class TestCaseStudy:
         brains = api.content.find(industry="ngo")
         assert len(brains) == 1
         assert content_instance.UID() == brains[0].UID
+
+    def test_country(self, content_instance):
+        """The country is stored as its alpha-2 code."""
+        assert content_instance.country == "US"
+
+    def test_indexer_country(self, content_instance):
+        """The country field reaches the ``country`` index organizations use."""
+        brains = api.content.find(portal_type="CaseStudy", country="US")
+        assert len(brains) == 1
+        assert content_instance.UID() == brains[0].UID
+
+    def test_start(self, content_instance):
+        """The date the project started using Plone is stored as a date."""
+        assert content_instance.start == date(2023, 10, 1)
+
+    def test_indexer_start(self, content_instance):
+        """The start date reaches the ``start`` date index."""
+        brains = api.content.find(
+            portal_type="CaseStudy",
+            start={
+                "query": [DateTime("2023-09-30"), DateTime("2023-10-02")],
+                "range": "min:max",
+            },
+        )
+        assert len(brains) == 1
+        assert content_instance.UID() == brains[0].UID
+
+
+class TestCaseStudySchema:
+    """The fields added for #49 follow the ``country`` field of Organization."""
+
+    def test_country_vocabulary(self):
+        """Country offers every country, as the organization address does."""
+        field = ICaseStudy["country"]
+        assert isinstance(field, schema.Choice)
+        assert field.vocabularyName == (
+            "collective.casestudy.vocabulary.available_countries"
+        )
+
+    def test_country_optional(self):
+        """Existing case studies have no country, so it cannot be required."""
+        assert ICaseStudy["country"].required is False
+
+    def test_start_is_a_date(self):
+        field = ICaseStudy["start"]
+        assert isinstance(field, schema.Date)
+        assert field.title.default == "Since"
+
+    def test_start_optional(self):
+        assert ICaseStudy["start"].required is False
 
 
 class TestCaseStudyWorkflow:

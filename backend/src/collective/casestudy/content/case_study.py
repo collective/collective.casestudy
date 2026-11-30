@@ -1,9 +1,13 @@
 """The CaseStudy content type.
 
-A published account of one deployment of Plone: who it was for, what it
-is used for, and which versions it runs. The organizations involved are
-relations rather than fields, so one organization can appear in any
-number of case studies.
+A published account of one deployment of Plone: who it was for, where
+and since when, what it is used for, and which versions it runs. The
+organizations involved are relations rather than fields, so one
+organization can appear in any number of case studies.
+
+``country`` and ``start`` share their names with existing catalog indexes
+-- the ``country`` index of organizations and plone.app.event's ``start``
+-- so both are indexed without an indexer of their own.
 """
 
 from collective.casestudy import _
@@ -24,6 +28,25 @@ class ICaseStudy(Schema):
         title=_("label_industry", default="Industry"),
         vocabulary="collective.casestudy.vocabulary.industries",
         required=True,
+    )
+
+    country = schema.Choice(
+        title=_("label_country", default="Country"),
+        description=_(
+            "description_case_study_country",
+            default="Country where the project is based",
+        ),
+        vocabulary="collective.casestudy.vocabulary.available_countries",
+        required=False,
+    )
+
+    start = schema.Date(
+        title=_("label_start", default="Since"),
+        description=_(
+            "description_start",
+            default="Date the project started using Plone",
+        ),
+        required=False,
     )
 
     usages = schema.List(

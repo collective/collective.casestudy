@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-10-23 14:26+0000\n"
+"POT-Creation-Date: 2026-11-30 12:38+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -153,6 +153,11 @@ msgstr ""
 msgid "description_address_2"
 msgstr ""
 
+#. Default: "Country where the project is based"
+#: collective/casestudy/content/case_study.py:35
+msgid "description_case_study_country"
+msgstr ""
+
 #. Default: "Example: Brasília"
 #: collective/casestudy/behaviors/address_info.py:28
 msgid "description_city"
@@ -253,6 +258,11 @@ msgstr ""
 msgid "description_services"
 msgstr ""
 
+#. Default: "Date the project started using Plone"
+#: collective/casestudy/content/case_study.py:45
+msgid "description_start"
+msgstr ""
+
 #. Default: "DF"
 #: collective/casestudy/behaviors/address_info.py:34
 msgid "description_state"
@@ -335,6 +345,7 @@ msgstr ""
 
 #. Default: "Country"
 #: collective/casestudy/behaviors/address_info.py:45
+#: collective/casestudy/content/case_study.py:34
 #: collective/casestudy/profiles/default/registry/plone.app.querystring.interfaces.IQueryField.xml
 msgid "label_country"
 msgstr ""
@@ -345,7 +356,7 @@ msgid "label_facets"
 msgstr ""
 
 #. Default: "Industry"
-#: collective/casestudy/content/case_study.py:24
+#: collective/casestudy/content/case_study.py:28
 #: collective/casestudy/content/organization.py:27
 #: collective/casestudy/profiles/default/registry/plone.app.querystring.interfaces.IQueryField.xml
 msgid "label_industry"
@@ -412,6 +423,11 @@ msgstr ""
 msgid "label_services"
 msgstr ""
 
+#. Default: "Since"
+#: collective/casestudy/content/case_study.py:44
+msgid "label_start"
+msgstr ""
+
 #. Default: "State / Province"
 #: collective/casestudy/behaviors/address_info.py:33
 msgid "label_state"
@@ -423,7 +439,7 @@ msgid "label_text"
 msgstr ""
 
 #. Default: "URL"
-#: collective/casestudy/content/case_study.py:20
+#: collective/casestudy/content/case_study.py:24
 msgid "label_url"
 msgstr ""
 
@@ -433,7 +449,7 @@ msgid "label_usage"
 msgstr ""
 
 #. Default: "Usages"
-#: collective/casestudy/content/case_study.py:30
+#: collective/casestudy/content/case_study.py:53
 msgid "label_usages"
 msgstr ""
 
@@ -443,6 +459,6 @@ msgid "label_version"
 msgstr ""
 
 #. Default: "Versions"
-#: collective/casestudy/content/case_study.py:39
+#: collective/casestudy/content/case_study.py:62
 msgid "label_versions"
 msgstr ""

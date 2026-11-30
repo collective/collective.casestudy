@@ -5,6 +5,9 @@ imported relatively from any test package: ``from tests import PROVIDERS``.
 The fixtures that hand them out are in :mod:`tests.conftest`.
 """
 
+from datetime import date
+
+
 #: Case studies created by the ``case_studies`` fixture.
 CASE_STUDIES = [
     {
@@ -20,6 +23,8 @@ CASE_STUDIES = [
             "portal",
         ],
         "remoteUrl": "https://plone.org",
+        "country": "US",
+        "start": date(2023, 10, 1),
         "id": "plone-org",
     },
     {
@@ -35,6 +40,7 @@ CASE_STUDIES = [
             "portal",
         ],
         "remoteUrl": "https://news-site.com",
+        "country": "BR",
         "id": "news-site",
     },
 ]

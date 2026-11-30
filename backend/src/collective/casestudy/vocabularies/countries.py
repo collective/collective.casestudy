@@ -2,7 +2,8 @@
 
 Two of them, because a form and a filter want different things: a form has to
 offer every country there is, while a facet listing must only offer the ones
-some organization is actually in -- otherwise most choices return nothing.
+some organization or case study is actually in -- otherwise most choices
+return nothing.
 
 Both are sorted by the country name in the current language, so a translated
 list reads alphabetically instead of in pycountry's order.

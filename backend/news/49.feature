@@ -1,0 +1,1 @@
+Add the Country and Since fields to the Case Study content type. Country offers every country, as the address of an organization does, and feeds the same `country` index, so the country facet now lists the countries of case studies too. Since records the date the project started using Plone and is indexed in `start`. @ericof
