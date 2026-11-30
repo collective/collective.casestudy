@@ -123,6 +123,11 @@ msgstr ""
 msgid "Source Organization"
 msgstr ""
 
+#. Default: "Country"
+#: components/InfoBlocks/CountryInfo/CountryInfo
+msgid "case_study_country"
+msgstr "País"
+
 #. Default: "Organizations"
 #: components/Blocks/CaseStudyMetadata/View
 msgid "case_study_organizations"
@@ -132,6 +137,11 @@ msgstr ""
 #: components/Blocks/CaseStudyMetadata/View
 msgid "case_study_providers"
 msgstr ""
+
+#. Default: "Since"
+#: components/InfoBlocks/SinceInfo/SinceInfo
+msgid "case_study_since"
+msgstr "Desde"
 
 #. Default: "Usage"
 #: components/Blocks/CaseStudyMetadata/View

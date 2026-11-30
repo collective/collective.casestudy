@@ -65,6 +65,8 @@ const baseContent = {
   preview_image_link: null,
   preview_caption_link: null,
   industry: { token: 'ngo', title: 'Non-government organization (NGO)' },
+  country: { token: 'US', title: 'United States' },
+  start: '2023-10-01',
   usages: [{ token: 'portal', title: 'Portal' }],
   versions: [{ token: '6.0', title: 'Plone 6.0' }],
   organizations: [],

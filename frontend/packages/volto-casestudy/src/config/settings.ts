@@ -2,6 +2,10 @@ import type { ConfigType } from '@plone/registry';
 import briefcaseSVG from '@plone/volto/icons/briefcase.svg';
 import homeSVG from '@plone/volto/icons/home.svg';
 import showcaseSVG from '@plone/volto/icons/showcase.svg';
+import {
+  METADATA_SECTIONS,
+  type CaseStudySettings,
+} from '@plone-collective/volto-casestudy/types/settings';
 
 /**
  * Configlet id from the backend's `controlpanel.xml`, which is also the last
@@ -49,6 +53,22 @@ export const WORKFLOW_MAPPING = {
   archive: { value: 'archived', color: '#767676' },
 };
 
+/**
+ * Defaults of `config.settings.casestudy`. A project changes them in its own
+ * config, which runs after this add-on's:
+ *
+ *     config.settings.casestudy.metadata.startFormat = 'date';
+ *     config.settings.casestudy.metadata.order = ['industry', 'start'];
+ */
+export const CASESTUDY_SETTINGS: CaseStudySettings = {
+  metadata: {
+    order: [...METADATA_SECTIONS],
+    startFormat: 'year',
+    organizationsDisplay: 'logo',
+    providersDisplay: 'logo',
+  },
+};
+
 export default function install(config: ConfigType) {
   // Without an entry Volto draws its generic placeholder, and this add-on's
   // panel reads as the one thing in the listing that did not finish
@@ -74,6 +94,20 @@ export default function install(config: ConfigType) {
       { value: string; color: string }
     >),
     ...WORKFLOW_MAPPING,
+  };
+
+  // A fresh copy, so a project mutating its settings in place does not
+  // change the exported defaults.
+  const current = config.settings.casestudy as
+    | Partial<CaseStudySettings>
+    | undefined;
+  config.settings.casestudy = {
+    ...current,
+    metadata: {
+      ...CASESTUDY_SETTINGS.metadata,
+      order: [...CASESTUDY_SETTINGS.metadata.order],
+      ...current?.metadata,
+    },
   };
 
   return config;

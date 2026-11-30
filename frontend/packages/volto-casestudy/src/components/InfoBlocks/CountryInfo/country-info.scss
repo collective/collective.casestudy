@@ -1,0 +1,5 @@
+@use '../info-block' as *;
+
+.country-info {
+  @include info-block('countryWrapper', 'countryLine');
+}

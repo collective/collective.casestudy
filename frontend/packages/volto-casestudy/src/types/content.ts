@@ -96,6 +96,9 @@ export interface CaseStudy extends ContentBase {
   preview_image_link: PreviewImageLink | null;
   preview_caption_link: string | null;
   industry: VocabularyTerm | null;
+  country: VocabularyTerm | null;
+  /** `schema.Date`, serialized as `YYYY-MM-DD`. */
+  start: string | null;
   usages: VocabularyTerm[];
   versions: VocabularyTerm[];
   organizations: OrganizationSummary[];
