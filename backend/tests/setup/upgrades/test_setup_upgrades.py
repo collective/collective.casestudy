@@ -60,12 +60,12 @@ class TestUpgradeImportSteps:
             declared.update(getattr(step, "import_steps", ()))
         assert declared - known == set()
 
-    def test_querystring_fields_reach_existing_sites(self):
-        """The listing and verification querystring fields need a registry import.
+    def test_no_upgrade_from_2300_reimports_the_registry(self):
+        """Upgrades from 2300 on import only the records they change.
 
-        They were added after profile version 2300, along with new groups for
-        the existing fields. ``registry/*.xml`` is only read on install, so an
-        upgrade starting at 2300 or later has to re-run ``plone.app.registry``.
+        Re-running ``plone.app.registry`` resets every registry record, the
+        vocabularies included. The querystring fields that 2500 and 2600 need
+        are imported by their own handlers, see ``test_setup_upgrade_vocabularies``.
         """
         steps = self.setup_tool.listUpgrades(PROFILE_ID, show_old=True, simple=True)
         rerun = {
@@ -74,7 +74,7 @@ class TestUpgradeImportSteps:
             if int(step.source[0]) >= 2300
             and "plone.app.registry" in getattr(step, "import_steps", ())
         }
-        assert rerun != set()
+        assert rerun == set()
 
     @pytest.mark.parametrize(
         "source,destination,import_step",

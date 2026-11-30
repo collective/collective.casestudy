@@ -8,10 +8,10 @@
       source="2400"
       destination="2500"
       >
-    <genericsetup:upgradeDepends
+    <genericsetup:upgradeStep
         title="Update the querystring fields"
         description="Adds the listing and verification filters for case studies and providers, and regroups the existing fields."
-        import_steps="plone.app.registry"
+        handler=".import_querystring_fields"
         />
   </genericsetup:upgradeSteps>
 

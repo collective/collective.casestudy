@@ -8,10 +8,10 @@
       source="2500"
       destination="2600"
       >
-    <genericsetup:upgradeDepends
+    <genericsetup:upgradeStep
         title="Update the querystring field labels"
         description="Gives the Facet and Provider Services filters their own translatable labels."
-        import_steps="plone.app.registry"
+        handler=".import_querystring_fields"
         />
   </genericsetup:upgradeSteps>
 
