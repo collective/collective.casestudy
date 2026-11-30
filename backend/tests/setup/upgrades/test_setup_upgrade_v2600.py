@@ -30,8 +30,9 @@ class TestUpgradeStepRegistered:
     def test_one_step(self, upgrade_steps):
         assert len(upgrade_steps) == 1
 
-    def test_it_imports_the_registry(self, upgrade_steps):
-        assert list(upgrade_steps[0].import_steps) == ["plone.app.registry"]
+    def test_it_does_not_reimport_the_registry(self, upgrade_steps):
+        """It runs its own handler, not the whole ``plone.app.registry`` step."""
+        assert "plone.app.registry" not in getattr(upgrade_steps[0], "import_steps", ())
 
     def test_destination_is_the_profile_version(self, setup_tool: SetupTool):
         """A step whose destination outruns ``metadata.xml`` never shows up."""
