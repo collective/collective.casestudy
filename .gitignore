@@ -4,6 +4,8 @@ node_modules
 /public
 *.mo
 .*_cache
+# The build of the shared package, made by `make install`
+packages/casestudy/dist
 # The Storybook, built by `make storybook-build`
 /.storybook-build/
 

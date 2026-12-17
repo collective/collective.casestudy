@@ -3,8 +3,9 @@ name: Documentation Deploy
 # Assembles the documentation and Storybook artifacts into one site and
 # deploys it to GitHub Pages:
 #
-#     site/           the documentation
-#     site/storybook/ the Storybook of the Volto add-on
+#     site/                 the documentation
+#     site/storybook/       the Aurora app's Storybook
+#     site/storybook/volto/ the Volto app's Storybook, composed in the Aurora one
 #
 # One artifact, one deployment, so neither half can overwrite the other. This
 # is why neither builder deploys on its own — see docs-build.yml and
@@ -42,7 +43,7 @@ jobs:
           name: ${{ inputs.artifacts-docs-name }}
           path: site
 
-      - name: Download the Storybook
+      - name: Download the Storybooks
         uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.artifacts-storybook-name }}

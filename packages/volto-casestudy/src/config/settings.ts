@@ -2,10 +2,8 @@ import type { ConfigType } from '@plone/registry';
 import briefcaseSVG from '@plone/volto/icons/briefcase.svg';
 import homeSVG from '@plone/volto/icons/home.svg';
 import showcaseSVG from '@plone/volto/icons/showcase.svg';
-import {
-  METADATA_SECTIONS,
-  type CaseStudySettings,
-} from '@plone-collective/volto-casestudy/types/settings';
+import { CASESTUDY_SETTINGS } from '@plone-collective/casestudy';
+import type { CaseStudySettings } from '@plone-collective/volto-casestudy/types/settings';
 
 /**
  * Configlet id from the backend's `controlpanel.xml`, which is also the last
@@ -60,14 +58,7 @@ export const WORKFLOW_MAPPING = {
  *     config.settings.casestudy.metadata.startFormat = 'date';
  *     config.settings.casestudy.metadata.order = ['industry', 'start'];
  */
-export const CASESTUDY_SETTINGS: CaseStudySettings = {
-  metadata: {
-    order: [...METADATA_SECTIONS],
-    startFormat: 'year',
-    organizationsDisplay: 'logo',
-    providersDisplay: 'logo',
-  },
-};
+export { CASESTUDY_SETTINGS };
 
 export default function install(config: ConfigType) {
   // Without an entry Volto draws its generic placeholder, and this add-on's

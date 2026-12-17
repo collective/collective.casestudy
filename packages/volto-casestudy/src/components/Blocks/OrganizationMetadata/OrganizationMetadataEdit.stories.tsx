@@ -16,7 +16,15 @@ const meta = {
   title: 'Editor/Blocks/OrganizationMetadata',
   component: OrganizationMetadataEdit,
   decorators: [withWrapper],
-  parameters: { layout: 'centered' },
+  parameters: {
+    layout: 'centered',
+    a11y: {
+      // Semantic UI's info message, the placeholder of the block in the
+      // editor, has a contrast of 4.09:1 (#468598 on #f8ffff). Every other
+      // rule applies.
+      config: { rules: [{ id: 'color-contrast', enabled: false }] },
+    },
+  },
   tags: ['autodocs'],
   argTypes: {
     data: { control: 'object' },

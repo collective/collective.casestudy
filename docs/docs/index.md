@@ -1,10 +1,10 @@
 ---
 myst:
   html_meta:
-    "description": "Case Study for Plone shows how organizations use Plone: case studies, organizations, and service providers, in Plone sites with Volto."
-    "property=og:description": "Case Study for Plone shows how organizations use Plone: case studies, organizations, and service providers, in Plone sites with Volto."
+    "description": "Case Study for Plone shows how organizations use Plone: case studies, organizations, and service providers, in Plone sites with Volto or Plone Aurora."
+    "property=og:description": "Case Study for Plone shows how organizations use Plone: case studies, organizations, and service providers, in Plone sites with Volto or Plone Aurora."
     "property=og:title": "Case Study for Plone"
-    "keywords": "Plone, Volto, case study, showcase, organization, provider, collective.casestudy"
+    "keywords": "Plone, Volto, Aurora, case study, showcase, organization, provider, collective.casestudy"
 ---
 
 # 📚 Case Study for Plone
@@ -29,10 +29,11 @@ With it, you can:
 ## 🧭 Choose your frontend
 
 A Plone site runs one frontend.
-Case Study for Plone has an add-on for Volto, the React frontend of Plone.
+Case Study for Plone has an add-on for each frontend of Plone: Volto, and Plone Aurora.
 Install the add-on of the frontend your site runs, together with the backend add-on.
+Both show the same content, with the same settings and styles.
 
-````{grid} 1 1 2 2
+````{grid} 1 1 3 3
 :gutter: 3
 
 ```{grid-item-card} 🌋 Volto
@@ -42,6 +43,15 @@ Install the add-on of the frontend your site runs, together with the backend add
 :img-alt: An organization in Volto, with its logo, address, industry, and its case studies as cards.
 
 Install `@plone-collective/volto-casestudy`, for sites on Volto 18 or 19.
+```
+
+```{grid-item-card} 🌅 Aurora
+:link: how-to-guides/install-aurora
+:link-type: doc
+:img-top: /_static/screenshots/aurora-organization.png
+:img-alt: An organization in Plone Aurora, with its logo, address, industry, and its case studies as cards.
+
+Install `@plone-collective/aurora-casestudy`, for sites on Plone Aurora.
 ```
 
 ```{grid-item-card} 🐍 Backend
@@ -58,12 +68,14 @@ Install `collective.casestudy`, with the content types, workflows, and control p
 
 ## 📦 Packages
 
-The project publishes two packages, released together with the same version.
+The project publishes four packages, released together.
 
 | Package | What it is | License |
 | --- | --- | --- |
 | `collective.casestudy` | The backend add-on: content types, behaviors, workflows, vocabularies, and the control panel | GPL version 2 |
 | `@plone-collective/volto-casestudy` | The add-on for sites with Volto: views, blocks, and widgets | MIT |
+| `@plone-collective/aurora-casestudy` | The add-on for sites with Plone Aurora: views, blocks, and widgets | MIT |
+| `@plone-collective/casestudy` | The content types, settings, and helpers both frontend add-ons share | MIT |
 
 (index-docs-label)=
 
@@ -101,7 +113,7 @@ How case studies, organizations, and providers relate, and how the packages fit 
 ```
 ````
 
-The [Storybook](https://collective.github.io/collective.casestudy/storybook/) shows each component of the Volto add-on.
+The [Storybook](https://collective.github.io/collective.casestudy/storybook/) shows each component of the Aurora add-on, and of the Volto add-on under {guilabel}`Volto add-on`.
 To work on this project, read {doc}`contributing/index`.
 
 ```{toctree}

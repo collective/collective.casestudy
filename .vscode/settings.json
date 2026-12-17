@@ -1,6 +1,8 @@
 {
   "eslint.workingDirectories": [
-    "./packages/volto-casestudy"
+    "./packages/casestudy",
+    "./packages/volto-casestudy",
+    "./packages/aurora-casestudy"
   ],
   "files.encoding": "utf8",
   "stylelint.enable": true,

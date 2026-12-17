@@ -1,0 +1,33 @@
+{
+  "casestudy": {
+    "about": "Sobre",
+    "address": "Endereço",
+    "caseStudies": "Casos de Uso",
+    "contact": "Contato",
+    "contactEmail": "E-mail de contato",
+    "contactPerson": "Pessoa de contato",
+    "contactPhone": "Telefone de contato",
+    "country": "País",
+    "industry": "Segmento",
+    "logo": "Logotipo de {{title}}",
+    "organizationSize": "Tamanho da organização",
+    "organizations": "Organizações",
+    "projects": "Projetos",
+    "provider": "Prestador",
+    "providers": "Prestadores",
+    "services": "Serviços",
+    "since": "Desde",
+    "socialLinks": "Redes sociais",
+    "term": "Termo",
+    "title": "Título",
+    "titleDescription": "Exibido para editores e visitantes. Seguro para alterar.",
+    "token": "Token",
+    "tokenDescription": "Armazenado no conteúdo. Alterá-lo deixa órfão o conteúdo que já o utiliza.",
+    "usage": "Uso",
+    "verified": "Provedor verificado",
+    "versions": "Versões",
+    "visitWebsite": "Visitar site externo",
+    "website": "Site",
+    "what": "O quê"
+  }
+}

@@ -4,7 +4,7 @@ myst:
     "description": "How-to guides of Case Study for Plone: install the add-ons, edit the vocabularies, and configure the blocks and styles."
     "property=og:description": "How-to guides of Case Study for Plone: install the add-ons, edit the vocabularies, and configure the blocks and styles."
     "property=og:title": "How-to guides"
-    "keywords": "Plone, Volto, case study, how-to, install, configure"
+    "keywords": "Plone, Volto, Aurora, case study, how-to, install, configure"
 ---
 
 # 🛠️ How-to guides
@@ -28,6 +28,13 @@ Add `collective.casestudy` to a Plone 6.2 project, and activate it.
 :link-type: doc
 
 Add `@plone-collective/volto-casestudy` to a Volto project.
+```
+
+```{grid-item-card} 🌅 Install the Aurora add-on
+:link: install-aurora
+:link-type: doc
+
+Add `@plone-collective/aurora-casestudy` to a Plone Aurora app.
 ```
 ````
 
@@ -64,6 +71,7 @@ Change colors, spacing, and the cards through CSS custom properties.
 
 install-backend
 install-volto
+install-aurora
 edit-the-vocabularies
 configure-the-metadata-block
 restyle-the-add-on

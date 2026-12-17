@@ -1,6 +1,6 @@
 name: "Compute Config variables"
 
-# The apps (backend, volto), their versions, image names and watched paths
+# The apps (backend, volto, aurora), their versions, image names and watched paths
 # come from repository.toml, through the `settings` action of repoplone.
 
 on:
@@ -21,14 +21,17 @@ on:
       volto:
         description: "Flag reporting if we should run the Volto jobs"
         value: ${{ jobs.config.outputs.volto }}
+      aurora:
+        description: "Flag reporting if we should run the Aurora jobs"
+        value: ${{ jobs.config.outputs.aurora }}
       storybook:
-        description: "Flag reporting if we should build the Storybook"
+        description: "Flag reporting if we should build the Storybooks"
         value: ${{ jobs.config.outputs.storybook }}
       docs:
         description: "Flag reporting if we should build and check the documentation"
         value: ${{ jobs.config.outputs.docs }}
       deploy-docs:
-        description: "Flag reporting if we should deploy the documentation and the Storybook to GitHub Pages"
+        description: "Flag reporting if we should deploy the documentation and the Storybooks to GitHub Pages"
         value: ${{ jobs.config.outputs.deploy-docs }}
       base-tag:
         description: "Base tag to be used when creating container images"
@@ -55,6 +58,7 @@ jobs:
     outputs:
       backend: ${{ steps.vars.outputs.backend == 'true' || steps.vars.outputs.ci == 'true' }}
       volto: ${{ steps.vars.outputs.volto == 'true' || steps.vars.outputs.ci == 'true' }}
+      aurora: ${{ steps.vars.outputs.aurora == 'true' || steps.vars.outputs.ci == 'true' }}
       # GitHub Pages publishes the documentation and the Storybook as one
       # site, so when either changes on main both are built: the site never
       # ships half of a change.
@@ -65,6 +69,7 @@ jobs:
       image-name-prefix: ${{ steps.repoplone.outputs.image-name-prefix }}
       plone-version: ${{ steps.vars.outputs.plone-version }}
       volto-version: ${{ steps.vars.outputs.volto-version }}
+      aurora-version: ${{ steps.vars.outputs.aurora-version }}
 
     steps:
       - name: Checkout
@@ -84,6 +89,7 @@ jobs:
               - 'repository.toml'
             storybook:
               - 'volto/**'
+              - 'aurora/**'
               - 'packages/**'
               - '.github/workflows/storybook.yml'
             # The docs build with the backend app's environment and read the
@@ -102,11 +108,12 @@ jobs:
         run: |
           {
             echo "base-tag=sha-$(git rev-parse --short HEAD)"
-            for name in backend volto ci storybook docs; do
+            for name in backend volto aurora ci storybook docs; do
               echo "$name=$(jq -r --arg name "$name" 'index($name) != null' <<< "$CHANGES")"
             done
             echo "plone-version=$(jq -r '.backend.base_package_version' <<< "$APPS")"
             echo "volto-version=$(jq -r '.volto.volto_version' <<< "$APPS")"
+            echo "aurora-version=$(jq -r '.aurora.base_package_version' <<< "$APPS")"
           } >> "$GITHUB_OUTPUT"
 
       # Publish on GitHub Pages from main, when the documentation, the
@@ -123,10 +130,12 @@ jobs:
           echo 'image-name-prefix: ${{ steps.repoplone.outputs.image-name-prefix }}'
           echo 'plone-version: ${{ steps.vars.outputs.plone-version }}'
           echo 'volto-version: ${{ steps.vars.outputs.volto-version }}'
+          echo 'aurora-version: ${{ steps.vars.outputs.aurora-version }}'
           echo 'changes: ${{ steps.repoplone.outputs.changes }}'
           echo 'event-name: ${{ github.event_name }}'
           echo 'Paths - backend: ${{ steps.vars.outputs.backend }}'
           echo 'Paths - volto: ${{ steps.vars.outputs.volto }}'
+          echo 'Paths - aurora: ${{ steps.vars.outputs.aurora }}'
           echo 'Paths - ci: ${{ steps.vars.outputs.ci }}'
           echo 'Paths - storybook: ${{ steps.vars.outputs.storybook }}'
           echo 'Paths - docs: ${{ steps.vars.outputs.docs }}'

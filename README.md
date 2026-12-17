@@ -16,7 +16,8 @@
 
 [![PyPI - Plone Versions](https://img.shields.io/pypi/frameworkversions/plone/collective.casestudy)](https://pypi.org/project/collective.casestudy/)
 
-[![npm](https://img.shields.io/npm/v/@plone-collective/volto-casestudy)](https://www.npmjs.com/package/@plone-collective/volto-casestudy)
+[![npm](https://img.shields.io/npm/v/@plone-collective/volto-casestudy?label=volto-casestudy)](https://www.npmjs.com/package/@plone-collective/volto-casestudy)
+[![npm](https://img.shields.io/npm/v/@plone-collective/aurora-casestudy?label=aurora-casestudy)](https://www.npmjs.com/package/@plone-collective/aurora-casestudy)
 [![](https://img.shields.io/badge/-Storybook-ff4785?logo=Storybook&logoColor=white&style=flat-square)](https://collective.github.io/collective.casestudy/storybook/)
 
 [![GitHub contributors](https://img.shields.io/github/contributors/collective/collective.casestudy)](https://github.com/collective/collective.casestudy)
@@ -26,14 +27,14 @@
 
 </div>
 
-Case Study for Plone shows how organizations use Plone: case studies, the organizations behind them, and the service providers that build them, for Plone sites with Volto.
+Case Study for Plone shows how organizations use Plone: case studies, the organizations behind them, and the service providers that build them, for Plone sites with Volto or Plone Aurora.
 
 ![A case study in Volto, with its screenshot, its metadata and the organizations behind it](https://raw.githubusercontent.com/collective/collective.casestudy/main/docs/docs/_static/screenshots/volto-case-study.png)
 
 ## Documentation 📚
 
-The [documentation](https://collective.github.io/collective.casestudy/) explains how to install and configure the add-ons, and the [Storybook](https://collective.github.io/collective.casestudy/storybook/) shows each component of the Volto add-on.
-To install the add-ons in your own project, read the READMEs of [`collective.casestudy`](./packages/collective-casestudy/README.md) and [`@plone-collective/volto-casestudy`](./packages/volto-casestudy/README.md).
+The [documentation](https://collective.github.io/collective.casestudy/) explains how to install and configure the add-ons, and the [Storybook](https://collective.github.io/collective.casestudy/storybook/) shows each component of the Aurora and Volto add-ons.
+To install the add-ons in your own project, read the READMEs of [`collective.casestudy`](./packages/collective-casestudy/README.md), and of the add-on of your frontend: [`@plone-collective/volto-casestudy`](./packages/volto-casestudy/README.md) or [`@plone-collective/aurora-casestudy`](./packages/aurora-casestudy/README.md).
 
 ## Packages 📦
 
@@ -41,6 +42,8 @@ To install the add-ons in your own project, read the READMEs of [`collective.cas
 | --- | --- | --- |
 | `collective.casestudy` (backend add-on) | [`packages/collective-casestudy`](./packages/collective-casestudy/) | PyPI |
 | `@plone-collective/volto-casestudy` (Volto add-on) | [`packages/volto-casestudy`](./packages/volto-casestudy/) | npm |
+| `@plone-collective/aurora-casestudy` (Plone Aurora add-on) | [`packages/aurora-casestudy`](./packages/aurora-casestudy/) | npm |
+| `@plone-collective/casestudy` (code both frontend add-ons share) | [`packages/casestudy`](./packages/casestudy/) | npm |
 
 ## Quick Start 🏁
 
@@ -80,9 +83,15 @@ make install
     make volto-start
     ```
 
+    Or start Plone Aurora at http://localhost:3100/.
+
+    ```shell
+    make aurora-start
+    ```
+
 ### Local Stack Deployment 📦
 
-Deploy a local Docker Compose environment, with the backend, the Volto frontend, a Traefik router, and a ZEO database, at [http://collective.casestudy.localhost](http://collective.casestudy.localhost).
+Deploy a local Docker Compose environment, with the backend, the Volto and Plone Aurora frontends, a Traefik router, and a ZEO database, at [http://collective.casestudy.localhost](http://collective.casestudy.localhost).
 
 ```shell
 make stack-create-site
@@ -95,9 +104,10 @@ This repository follows the [repoplone](https://github.com/plone/repoplone) 2 la
 
 | Folder | Holds |
 | --- | --- |
-| `packages/` | The published packages: the backend add-on and the Volto add-on |
+| `packages/` | The published packages: the backend add-on, the Volto and Aurora add-ons, and the code they share |
 | `backend/` | `demo`, the Plone project that installs `collective.casestudy` to develop it, and its acceptance layer |
 | `volto/` | The Volto project that installs `@plone-collective/volto-casestudy` to develop it, with its Playwright acceptance tests |
+| `aurora/` | The Plone Aurora app that installs `@plone-collective/aurora-casestudy` to develop it, with its Playwright acceptance tests |
 | `docs/` | The documentation, a Sphinx project in MyST Markdown, built with `.venv` at the root of the repository |
 
 The Python virtual environment is `.venv`, at the root of the repository.
@@ -106,10 +116,10 @@ The Python virtual environment is `.venv`, at the root of the repository.
 
 | Command | What it does |
 | --- | --- |
-| `make format` | Formats the backend (Ruff, `zpretty`) and the Volto add-on (ESLint, Prettier, Stylelint) |
-| `make lint` | Checks the same, without changing files, and type checks the Volto add-on |
-| `make test` | Runs the tests of the backend add-on and of the demo, and the unit tests of the Volto add-on |
-| `make storybook-build` | Builds the Storybook of the Volto add-on |
+| `make format` | Formats the backend (Ruff, `zpretty`) and the frontend add-ons (ESLint, Prettier, Stylelint) |
+| `make lint` | Checks the same, without changing files, and type checks the frontend add-ons |
+| `make test` | Runs the tests of the backend add-on and of the demo, and the unit tests of the frontend add-ons |
+| `make storybook-build` | Builds the Storybook of the Aurora add-on, with the Storybook of the Volto add-on composed in it |
 
 ### Acceptance tests 🧪
 
@@ -122,7 +132,9 @@ make acceptance-volto-dev-start
 make acceptance-volto-test
 ```
 
-Install the browser once with `make -C volto install-acceptance`.
+For Plone Aurora, use `make acceptance-aurora-dev-start` and `make acceptance-aurora-test`.
+
+Install the browser once with `make -C volto install-acceptance` or `make -C aurora install-acceptance`.
 
 ## Internationalization 🌐
 

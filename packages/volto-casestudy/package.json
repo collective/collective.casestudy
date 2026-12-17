@@ -30,9 +30,10 @@
     "@plone-collective/volto-multiworkflow"
   ],
   "dependencies": {
-    "@plonegovbr/volto-social-media": "^3.1.0",
+    "@plone-collective/casestudy": "workspace:^",
     "@plone-collective/volto-multiworkflow": "^1.0.0-alpha.2",
-    "@plone/components": "workspace:*"
+    "@plone/components": "workspace:*",
+    "@plonegovbr/volto-social-media": "^3.1.0"
   },
   "peerDependencies": {
     "react": "^18.2.0",

@@ -1,11 +1,13 @@
 ---
 # The local stack: one backend with collective.casestudy and the Plone site
-# `Plone`, and the Volto frontend, behind its profile:
-#   docker compose --profile volto up -d
-# `make stack-start` starts the profiles in STACK_PROFILES, and
-# `make stack-create-site` creates the site, once.
+# `Plone`, and the Volto and Aurora frontends, each behind its profile:
+#   docker compose --profile volto --profile aurora up -d
+# `make stack-start` starts the profiles in STACK_PROFILES, both by default,
+# and `make stack-create-site` creates the site, once.
 #
-# Hostname: STACK_VOLTO_HOSTNAME (collective.casestudy.localhost).
+# Hostnames: STACK_VOLTO_HOSTNAME (collective.casestudy.localhost) for Volto,
+# and STACK_AURORA_HOSTNAME (aurora.collective.casestudy.localhost) for Plone
+# Aurora. Both show the same site.
 #
 # Each service runs the published image STACK_VERSION (latest), pulled when
 # it is not here yet, and builds it from this checkout only when it can't be
@@ -63,6 +65,30 @@ services:
       - traefik.http.routers.rt-volto.entrypoints=http
       - traefik.http.routers.rt-volto.service=svc-volto
       - traefik.http.routers.rt-volto.middlewares=gzip
+
+  aurora:
+    profiles: ["aurora"]
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/collective/collective.casestudy}-aurora:${STACK_VERSION:-latest}
+    build:
+      context: .
+      dockerfile: aurora/Dockerfile
+      args:
+        - AURORA_VERSION=${AURORA_VERSION}
+    environment:
+      PLONE_API_PATH: http://backend:8080/Plone
+    depends_on:
+      - backend
+    labels:
+      - traefik.enable=true
+      - traefik.constraint-label=public
+      # Service
+      - traefik.http.services.svc-aurora.loadbalancer.server.port=3000
+      # Routers
+      ## /
+      - traefik.http.routers.rt-aurora.rule=Host(`${STACK_AURORA_HOSTNAME:-aurora.collective.casestudy.localhost}`)
+      - traefik.http.routers.rt-aurora.entrypoints=http
+      - traefik.http.routers.rt-aurora.service=svc-aurora
+      - traefik.http.routers.rt-aurora.middlewares=gzip
 
   backend:
     image: ${STACK_IMAGE_PREFIX:-ghcr.io/collective/collective.casestudy}-backend:${STACK_VERSION:-latest}
