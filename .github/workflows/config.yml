@@ -51,6 +51,9 @@ on:
       volto-version:
         description: "Volto version of the volto component"
         value: ${{ jobs.config.outputs.volto-version }}
+      aurora-version:
+        description: "Plone Aurora version of the aurora component"
+        value: ${{ jobs.config.outputs.aurora-version }}
 
 jobs:
   config:
