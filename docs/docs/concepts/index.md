@@ -1,20 +1,38 @@
 ---
 myst:
   html_meta:
-    "description": "Case Study concepts"
-    "property=og:description": "Case Study concepts"
-    "property=og:title": "Case Study concepts"
-    "keywords": "Plone, Case Study, concepts"
+    "description": "Concepts of Case Study for Plone: how case studies, organizations, and providers relate, and how the packages fit together."
+    "property=og:description": "Concepts of Case Study for Plone: how case studies, organizations, and providers relate, and how the packages fit together."
+    "property=og:title": "Concepts"
+    "keywords": "Plone, Volto, case study, concepts, architecture"
 ---
 
-# Concepts
+# 💡 Concepts
 
-This part of the documentation contains conceptual guides, including design defense and explanation of concepts for deeper study.
-The Diátaxis framework also calls this class of documentation _explanation_.
+Concept pages explain why Case Study for Plone works the way it does.
 
-> Explanation is a discursive treatment of a subject, that permits reflection.
-> Explanation is understanding-oriented.
+````{grid} 1 1 2 2
+:gutter: 3
 
-```{seealso}
-https://diataxis.fr/explanation/
+```{grid-item-card} 🕸️ Case studies, organizations, and providers
+:link: content-model
+:link-type: doc
+
+How the three kinds of content relate, and why a provider is an organization.
+```
+
+```{grid-item-card} 🏗️ Architecture
+:link: architecture
+:link-type: doc
+
+The packages, the apps that develop them, and where each piece of code belongs.
+```
+````
+
+```{toctree}
+:maxdepth: 1
+:hidden: true
+
+content-model
+architecture
 ```

@@ -1,60 +1,125 @@
 ---
 myst:
   html_meta:
-    "description": "Showcase Plone usage with case studies"
-    "property=og:description": "Showcase Plone usage with case studies"
-    "property=og:title": "Case Study"
-    "keywords": "Case Study, documentation, Showcase Plone usage with case studies"
+    "description": "Case Study for Plone shows how organizations use Plone: case studies, organizations, and service providers, in Plone sites with Volto."
+    "property=og:description": "Case Study for Plone shows how organizations use Plone: case studies, organizations, and service providers, in Plone sites with Volto."
+    "property=og:title": "Case Study for Plone"
+    "keywords": "Plone, Volto, case study, showcase, organization, provider, collective.casestudy"
 ---
 
-# Case Study
+# 📚 Case Study for Plone
 
-Welcome to the documentation for Case Study!
-Showcase Plone usage with case studies
+Case Study for Plone shows how organizations use Plone.
+It adds three kinds of content to a Plone site: case studies, the organizations behind them, and the service providers that build them.
 
-This scaffold provides a ready-to-use environment for creating comprehensive documentation for {term}`Plone` projects, based on {term}`Plone Sphinx Theme`.
-
-Built with Markedly Structured Text ({term}`MyST`), this environment supports rich formatting, directives, and extensions tailored for technical documentation.
-
-It's structured following the [Diátaxis](https://diataxis.fr/) documentation framework.
-
-```{toctree}
-:caption: How to guides
-:maxdepth: 2
-:hidden: true
-
-how-to-guides/index
+```{image} /_static/screenshots/volto-case-study.png
+:alt: A case study in Volto, with the screenshot of the site, and the organization, industry, country, start year, usage, versions, and website of the project below it.
 ```
 
-```{toctree}
-:caption: Reference
-:maxdepth: 2
-:hidden: true
+With it, you can:
 
-reference/index
+-   🗂️ Describe a Plone project: its website, industry, country, start date, usage, and Plone versions.
+-   🏢 Link each case study to the organizations that run the site, and to the providers that built it.
+-   🃏 Show the case studies of an organization as cards, at the foot of its page.
+-   🤝 Keep a directory of service providers, with the services they offer, and verify them.
+-   ⚙️ Edit the industries, services, usages, versions, and organization sizes that editors choose from, in a control panel.
+
+(index-frontend-label)=
+
+## 🧭 Choose your frontend
+
+A Plone site runs one frontend.
+Case Study for Plone has an add-on for Volto, the React frontend of Plone.
+Install the add-on of the frontend your site runs, together with the backend add-on.
+
+````{grid} 1 1 2 2
+:gutter: 3
+
+```{grid-item-card} 🌋 Volto
+:link: how-to-guides/install-volto
+:link-type: doc
+:img-top: /_static/screenshots/volto-organization.png
+:img-alt: An organization in Volto, with its logo, address, industry, and its case studies as cards.
+
+Install `@plone-collective/volto-casestudy`, for sites on Volto 18 or 19.
 ```
 
+```{grid-item-card} 🐍 Backend
+:link: how-to-guides/install-backend
+:link-type: doc
+:img-top: /_static/screenshots/volto-controlpanel.png
+:img-alt: The Case Study control panel in Volto, with the industries a case study can be filed under.
+
+Install `collective.casestudy`, with the content types, workflows, and control panel, on Plone 6.2.
+```
+````
+
+(index-packages-label)=
+
+## 📦 Packages
+
+The project publishes two packages, released together with the same version.
+
+| Package | What it is | License |
+| --- | --- | --- |
+| `collective.casestudy` | The backend add-on: content types, behaviors, workflows, vocabularies, and the control panel | GPL version 2 |
+| `@plone-collective/volto-casestudy` | The add-on for sites with Volto: views, blocks, and widgets | MIT |
+
+(index-docs-label)=
+
+## 📖 Documentation
+
+````{grid} 1 1 2 2
+:gutter: 3
+
+```{grid-item-card} 🎓 Tutorials
+:link: tutorials/index
+:link-type: doc
+
+Run the demo of this repository and publish your first case study.
+```
+
+```{grid-item-card} 🛠️ How-to guides
+:link: how-to-guides/index
+:link-type: doc
+
+Install the add-ons, edit the vocabularies, and configure the Case Study Metadata block.
+```
+
+```{grid-item-card} 📋 Reference
+:link: reference/index
+:link-type: doc
+
+The content types, the control panel, the REST API, the blocks, and the settings of the frontend.
+```
+
+```{grid-item-card} 💡 Concepts
+:link: concepts/index
+:link-type: doc
+
+How case studies, organizations, and providers relate, and how the packages fit together.
+```
+````
+
+The [Storybook](https://collective.github.io/collective.casestudy/storybook/) shows each component of the Volto add-on.
+To work on this project, read {doc}`contributing/index`.
+
 ```{toctree}
-:caption: Tutorials
 :maxdepth: 2
 :hidden: true
 
 tutorials/index
-```
-
-```{toctree}
-:caption: Concepts
-:maxdepth: 2
-:hidden: true
-
+how-to-guides/index
+reference/index
 concepts/index
 ```
 
 ```{toctree}
 :caption: Appendices
-:maxdepth: 2
+:maxdepth: 1
 :hidden: true
 
+contributing/index
 glossary
 genindex
 ```

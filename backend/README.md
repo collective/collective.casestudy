@@ -1,98 +1,38 @@
-<div align="center"><img alt="logo" src="https://raw.githubusercontent.com/collective/collective.casestudy/main/docs/docs/_static/icon.svg" width="70" /></div>
+# Case Study: demo project
 
-<h1 align="center">Case Study for Plone</h1>
-<h2 align="center">Showcase Plone usage with case studies</h1>
+The `backend` app of this repository: `demo`, a Plone project to develop and try [`collective.casestudy`](../packages/collective-casestudy/).
+It is not published.
 
-<div align="center">
+`demo` installs the add-on from `../packages/collective-casestudy`, through `mx.ini`.
+Its profile, `demo:default`, installs `collective.casestudy:default`.
 
-[![PyPI](https://img.shields.io/pypi/v/collective.casestudy)](https://pypi.org/project/collective.casestudy/)
-[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/collective.casestudy)](https://pypi.org/project/collective.casestudy/)
-[![PyPI - Wheel](https://img.shields.io/pypi/wheel/collective.casestudy)](https://pypi.org/project/collective.casestudy/)
-[![PyPI - License](https://img.shields.io/pypi/l/collective.casestudy)](https://pypi.org/project/collective.casestudy/)
-[![PyPI - Status](https://img.shields.io/pypi/status/collective.casestudy)](https://pypi.org/project/collective.casestudy/)
+`make create-site` creates the Plone site `Plone`, a Volto site with the demo profile and the example content of the add-on, for the Volto app in `../volto`.
+Set `DELETE_EXISTING=1` to recreate it, and `EXAMPLE_CONTENT=0` to leave the example content out.
 
+## Development
 
-[![PyPI - Plone Versions](https://img.shields.io/pypi/frameworkversions/plone/collective.casestudy)](https://pypi.org/project/collective.casestudy/)
-
-[![CI](https://github.com/collective/collective.casestudy/actions/workflows/main.yml/badge.svg)](https://github.com/collective/collective.casestudy/actions/workflows/main.yml)
-
-[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-
-[![GitHub contributors](https://img.shields.io/github/contributors/collective/collective.casestudy)](https://github.com/collective/collective.casestudy)
-[![GitHub Repo stars](https://img.shields.io/github/stars/collective/collective.casestudy?style=social)](https://github.com/collective/collective.casestudy)
-
-</div>
-
-The backend package for Case Study for Plone — a Plone 6 add-on that provides content types to be used in Plone sites. See also the frontend package [@plone-collective/volto-casestudy](https://www.npmjs.com/package/@plone-collective/volto-casestudy).
-
-## Features
-
-`collective.casestudy` provides two new content types to be used in Plone sites, Case Study and Provider.
-
-### Case Study
-
-A case study of a Plone deployment, which has attributes to track the Plone version used, the industry, and the type of usage of Plone.
-
-### Provider
-
-A company providing Plone services and solutions.
-
-## See it in action
-
-**collective.casestudy** is being used in the following sites:
-
-* [Plone.org](https://plone.org)
-* [Plone Brasil](https://plone.org.br)
-
-## Documentation
-
-This package supports Plone sites using Volto, and you should install the frontend package [@plone-collective/volto-casestudy](https://www.npmjs.com/package/@plone-collective/volto-casestudy) in your project.
-
-
-### Installation
-
-Add **collective.casestudy** to the Plone installation using `uv`:
+From the root of the repository:
 
 ```shell
-uv add collective.casestudy
-```
-or add it as a dependency on your project package's `pyproject.toml`
-
-```toml
-    dependencies = [
-        ...
-        "collective.casestudy",
-    ],
+make backend-install
+make backend-create-site
+make backend-start
 ```
 
-Start Plone and activate the plugin in the addons control-panel.
+The virtual environment is in `.venv`, at the root of the repository.
+The documentation in `../docs` builds with it too.
 
+`make test` runs the tests of the add-on, in `../packages/collective-casestudy/tests`, and those of the demo project, in `tests`.
+`make test-coverage` runs the add-on's with coverage.
+`make lint` and `make format` check both.
 
-## Source Code and Contributions
+`make update-example-content` exports the content of the site `Plone` as the example content of the add-on.
 
-We welcome contributions to `collective.casestudy`.
-You can create an issue in the issue tracker, or contact a maintainer.
+`make acceptance-backend-start` starts the backend of the acceptance tests of the Volto app on port 55001, with the layer `demo.testing.ACCEPTANCE_TESTING`: a Volto site with the add-on installed.
+`ACCEPTANCE_PORT` and `ACCEPTANCE_LISTENER_PORT` move it to other ports.
 
-- [Issue Tracker](https://github.com/collective/collective.casestudy/issues)
-- [Source Code](https://github.com/collective/collective.casestudy/)
+The container images build from the root of the repository, so they can copy the add-on next to the demo project:
 
-
-### Development
-
-You need a working Python environment version 3.10 or later.
-
-Then install the dependencies and a development instance using:
-
-```bash
-make install
+```shell
+docker build . -f backend/Dockerfile
 ```
-
-By default, we use the latest Plone version in the 6.x series.
-
-## License
-
-The project is licensed under GPLv2.
-
-## Credits and acknowledgements 🙏
-
-Generated using [Cookieplone (2.0.0b3)](https://github.com/plone/cookieplone) and [cookieplone-templates (f4f4d41)](https://github.com/plone/cookieplone-templates/commit/f4f4d415d32271d41fb87d374b0f807767c1f1b3) on 2026-08-04 12:41:09.957188. A special thanks to all contributors and supporters!

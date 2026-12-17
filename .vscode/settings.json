@@ -1,5 +1,8 @@
 {
-  "eslint.workingDirectories": ["./frontend"],
+  "eslint.workingDirectories": [
+    "./packages/volto-casestudy"
+  ],
+  "files.encoding": "utf8",
   "stylelint.enable": true,
   "css.validate": false,
   "less.validate": false,
@@ -13,11 +16,13 @@
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "ruff.organizeImports": true,
+  "ruff.configuration": "packages/collective-casestudy/pyproject.toml",
   "python-envs.workspaceSearchPaths": [
-    "backend/.venv"
+    ".venv"
   ],
   "python.terminal.activateEnvironment": true,
   "python.testing.pytestArgs": [
+    "packages/collective-casestudy/tests",
     "backend/tests"
   ],
   "python.testing.unittestEnabled": false,

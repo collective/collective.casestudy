@@ -1,7 +1,7 @@
 [project]
-name = "collective.casestudy"
+name = "demo"
 dynamic = ["version"]
-description = "Showcase Plone usage with case studies"
+description = "Demo project of collective.casestudy: a Plone site to develop and try the case studies add-on."
 readme = "README.md"
 license = "GPL-2.0-only"
 requires-python = ">=3.11"
@@ -12,10 +12,9 @@ keywords = [
     "CMS",
     "Plone",
     "Python",
-    "Case Study",
 ]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
+    "Development Status :: 3 - Alpha",
     "Environment :: Web Environment",
     "Framework :: Plone",
     "Framework :: Plone :: 6.2",
@@ -28,28 +27,52 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
 ]
 dependencies = [
-    "Products.CMFPlone>=6.2.0",
+    "Products.CMFPlone",
+    "collective.casestudy",
     "plone.api",
     "plone.restapi",
     "plone.volto",
-    "plonegovbr.socialmedia>=3.1.0",
-    "collective.multiworkflow>=1.0.0a2",
-    "pycountry",
 ]
 
 [project.optional-dependencies]
 test = [
     "horse-with-no-namespace",
+    "plone.app.contenttypes",
+    "plone.app.robotframework",
     "plone.app.testing",
     "plone.restapi[test]",
     "pytest",
     "pytest-cov",
-    "pytest-plone",
+    "pytest-plone>=1.1.0",
+]
+# The documentation in ../docs builds with the virtual environment of this app
+docs = [
+    "graphviz",
+    "linkify-it-py",
+    "myst-parser",
+    "plone-sphinx-theme>=1.4.1",
+    # required by sphinxcontrib.httpexample, remove when it migrates to
+    # importlib. See https://github.com/collective/sphinxcontrib-httpexample/issues/106
+    "setuptools",
+    "sphinx-autobuild",
+    "sphinx-copybutton",
+    "sphinx-design",
+    "sphinx-examples",
+    "sphinx-notfound-page",
+    "sphinx-reredirects",
+    "sphinx-sitemap",
+    "sphinx-tippy",
+    "sphinxcontrib-httpdomain",
+    "sphinxcontrib-httpexample",
+    "sphinxcontrib-mermaid",
+    "sphinxcontrib-video",
+    "sphinxcontrib-youtube",
+    "sphinxext-opengraph",
+    "vale",
 ]
 
 [project.urls]
 Homepage = "https://github.com/collective/collective.casestudy"
-PyPI = "https://pypi.org/project/collective.casestudy"
 Source = "https://github.com/collective/collective.casestudy"
 Tracker = "https://github.com/collective/collective.casestudy/issues"
 
@@ -61,7 +84,7 @@ target = "plone"
 managed = false
 
 [tool.hatch.version]
-path = "src/collective/casestudy/__init__.py"
+path = "src/demo/__init__.py"
 
 [build-system]
 requires = ["hatchling"]
@@ -76,54 +99,17 @@ exclude = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/collective"]
-
-[tool.towncrier]
-directory = "news/"
-filename = "CHANGELOG.md"
-start_string = "<!-- towncrier release notes start -->\n"
-title_format = "## {version} ({project_date})"
-template = "news/.changelog_template.jinja"
-issue_format = "[#{issue}](https://github.com/collective/collective.casestudy/issues/{issue})"
-underlines = ["", "", ""]
-
-[[tool.towncrier.type]]
-directory = "breaking"
-name = "Breaking changes:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "feature"
-name = "New features:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "bugfix"
-name = "Bug fixes:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "internal"
-name = "Internal:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "documentation"
-name = "Documentation:"
-showcontent = true
-
-[[tool.towncrier.type]]
-directory = "tests"
-name = "Tests"
-showcontent = true
+packages = ["src/demo"]
 
 [tool.ruff]
-target-version = "py312"
+target-version = "py311"
 line-length = 88
 fix = true
 lint.select = [
     # flake8-2020
     "YTT",
+    # flake8-annotations: every signature is annotated
+    "ANN",
     # flake8-bandit
     "S",
     # flake8-bugbear
@@ -152,6 +138,8 @@ lint.select = [
 lint.ignore = [
     # DoNotAssignLambda
     "E731",
+    # ``typing.Any`` is the honest type for Zope arguments
+    "ANN401",
 ]
 
 [tool.ruff.lint.isort]
@@ -167,13 +155,13 @@ order-by-type = false
 preview = true
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["E501", "RUF001", "S101"]
+# ANN: tests annotate parameters where it helps, not every fixture and
+# test return.
+"tests/*" = ["ANN", "E501", "RUF001", "S101"]
 
 [tool.check-manifest]
 ignore = [
     ".editorconfig",
-    ".flake8",
-    "dependabot.yml",
     "mx.ini",
 ]
 
@@ -181,9 +169,6 @@ ignore = [
 testpaths = ["tests"]
 
 [tool.coverage.run]
-source_pkgs = ["collective.casestudy", "tests"]
+source_pkgs = ["demo", "tests"]
 branch = true
 parallel = true
-omit = [
-  "src/collective/casestudy/locales/*.py",
-]

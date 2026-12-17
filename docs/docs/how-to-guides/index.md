@@ -1,30 +1,70 @@
 ---
 myst:
   html_meta:
-    "description": "Case Study how-to guides"
-    "property=og:description": "Case Study how-to guides"
-    "property=og:title": "Case Study how-to guides"
-    "keywords": "Plone, Case Study, how-to, guides"
+    "description": "How-to guides of Case Study for Plone: install the add-ons, edit the vocabularies, and configure the blocks and styles."
+    "property=og:description": "How-to guides of Case Study for Plone: install the add-ons, edit the vocabularies, and configure the blocks and styles."
+    "property=og:title": "How-to guides"
+    "keywords": "Plone, Volto, case study, how-to, install, configure"
 ---
 
-# How-to guides
+# 🛠️ How-to guides
 
-This part of the documentation contains how-to guides, including installation and usage.
+How-to guides take you to a result, when you already know what you want.
 
-> How-to guides are directions that guide the reader through a problem or towards a result.
-> How-to guides are goal-oriented.
+## 📥 Install
 
-```{seealso}
-https://diataxis.fr/how-to-guides/
+````{grid} 1 1 2 2
+:gutter: 3
+
+```{grid-item-card} 🐍 Install the backend add-on
+:link: install-backend
+:link-type: doc
+
+Add `collective.casestudy` to a Plone 6.2 project, and activate it.
 ```
 
+```{grid-item-card} 🌋 Install the Volto add-on
+:link: install-volto
+:link-type: doc
 
-## Authors
+Add `@plone-collective/volto-casestudy` to a Volto project.
+```
+````
 
--   {doc}`plone:contributing/documentation/myst-reference`
--   {doc}`plone:contributing/documentation/authors`
+## ⚙️ Configure
 
+````{grid} 1 1 2 2
+:gutter: 3
 
-## Designers
+```{grid-item-card} 🗂️ Edit the vocabularies
+:link: edit-the-vocabularies
+:link-type: doc
 
--   [Contribute to Plone Sphinx Theme](https://plone-sphinx-theme.readthedocs.io/guides/contribute.html)
+Change the industries, services, usages, versions, and organization sizes that editors choose from.
+```
+
+```{grid-item-card} 🧱 Configure the Case Study Metadata block
+:link: configure-the-metadata-block
+:link-type: doc
+
+Choose which details the block shows, in which order, and how.
+```
+
+```{grid-item-card} 🎨 Restyle the add-on
+:link: restyle-the-add-on
+:link-type: doc
+
+Change colors, spacing, and the cards through CSS custom properties.
+```
+````
+
+```{toctree}
+:maxdepth: 1
+:hidden: true
+
+install-backend
+install-volto
+edit-the-vocabularies
+configure-the-metadata-block
+restyle-the-add-on
+```

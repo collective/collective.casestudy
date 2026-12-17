@@ -1,19 +1,30 @@
 ---
 myst:
   html_meta:
-    "description": "Case Study Tutorials"
-    "property=og:description": "Case Study Tutorials"
-    "property=og:title": "Case Study Tutorials"
-    "keywords": "Plone, Case Study, tutorials"
+    "description": "Tutorials of Case Study for Plone: run the demo and publish a first case study."
+    "property=og:description": "Tutorials of Case Study for Plone: run the demo and publish a first case study."
+    "property=og:title": "Tutorials"
+    "keywords": "Plone, Volto, case study, tutorial"
 ---
 
-# Tutorials
+# 🎓 Tutorials
 
-This part of the documentation contains tutorials.
+Tutorials take you through a complete task, step by step.
 
-> A tutorial is an experience that takes place under the guidance of a tutor.
-> A tutorial is always learning-oriented.
+````{grid} 1 1 1 1
+:gutter: 3
 
-```{seealso}
-https://diataxis.fr/tutorials/
+```{grid-item-card} 🚀 Your first case study
+:link: first-case-study
+:link-type: doc
+
+Run the demo site of this repository, add an organization, and publish a case study of it.
+```
+````
+
+```{toctree}
+:maxdepth: 1
+:hidden: true
+
+first-case-study
 ```

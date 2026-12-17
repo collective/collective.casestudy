@@ -5,8 +5,8 @@
       "name": "Debug Plone Backend",
       "type": "debugpy",
       "request": "launch",
-      "python":"${command:python.interpreterPath}",
-      "program": "${workspaceFolder}/backend/.venv/bin/runwsgi",
+      "python": "${command:python.interpreterPath}",
+      "program": "${workspaceFolder}/.venv/bin/runwsgi",
       "args": [
         "instance/etc/zope.ini"
       ],

@@ -1,7 +1,7 @@
-# Case Study
+# Case Study for Plone
 
-Documentation for Case Study.
-Showcase Plone usage with case studies
+Documentation for Case Study for Plone.
+Showcase how organizations use Plone, with case studies.
 
 This project provides a Sphinx-based documentation environment for your Plone project, powered by the [Plone Sphinx Theme](https://github.com/plone/plone-sphinx-theme).
 It's generated using the `documentation_starter` template from [Cookieplone](https://github.com/plone/cookieplone).
@@ -10,6 +10,11 @@ It's generated using the `documentation_starter` template from [Cookieplone](htt
 ## Prerequisites
 
 -   [uv](https://docs.astral.sh/uv/) is the recommended tool for managing Python versions and project dependencies.
+-   GNU Make and [jq](https://jqlang.org/), as for the rest of the repository.
+
+The documentation has no virtual environment of its own.
+It builds with `.venv`, at the root of the repository, which the backend app in `../backend` installs, with the `docs` extra of `../backend/pyproject.toml`.
+`make install` creates or syncs it.
 
 To install uv, use the following command, or visit the [uv installation page](https://docs.astral.sh/uv/getting-started/installation/) for alternative methods.
 

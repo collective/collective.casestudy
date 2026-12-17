@@ -1,22 +1,15 @@
 ---
 myst:
   html_meta:
-    "description": "Terms and definitions used throughout the Plone Sphinx Theme documentation."
-    "property=og:description": "Terms and definitions used throughout the Plone Sphinx Theme documentation."
+    "description": "Terms and definitions used throughout the Case Study for Plone documentation."
+    "property=og:description": "Terms and definitions used throughout the Case Study for Plone documentation."
     "property=og:title": "Glossary"
     "keywords": "Plone, documentation, glossary, term, definition"
 ---
 
-This glossary provides example terms and definitions relevant to **Case Study**.
-Showcase Plone usage with case studies
-
-```{note}
-This is an example glossary demonstrating MyST Markdown’s `{glossary}` directive. You can adapt it for your project’s appendix by editing or replacing these entries with your own terms and definitions.
-```
-
 (glossary-label)=
 
-# Glossary
+# 📖 Glossary
 
 ```{glossary}
 :sorted: true
@@ -54,4 +47,20 @@ Sphinx
     It can generate multiple output formats, including HTML and PDF, from a single source.
     This scaffold uses Sphinx to generate documentation in HTML format.
 
+Volto
+    [Volto](https://github.com/plone/volto) is the React frontend of Plone.
+
+case study
+    The story of one Plone site: who uses it, who built it, and how.
+    In this project, a content item of the type `CaseStudy`.
+
+organization
+    A company, university, public body, or other group that takes part in a case study.
+    In this project, a content item of the type `Organization`.
+
+provider
+    An organization that offers Plone services, marked with {guilabel}`Is Provider`.
+
+repoplone
+    [repoplone](https://github.com/plone/repoplone) manages the versions, change logs, and releases of a Plone repository with several packages.
 ```
