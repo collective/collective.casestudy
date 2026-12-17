@@ -1,0 +1,1 @@
+Add `@plone-collective/aurora-casestudy`, the Plone Aurora add-on: the views of case studies, organizations and service providers, the Case Study Metadata and Organization Metadata blocks, the case studies of an organization, and the widget of the vocabularies, with stories and tests. @ericof

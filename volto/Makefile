@@ -85,8 +85,13 @@ core/packages/registry/dist: $(shell find core/packages/registry/src -type f)
 core/packages/components/dist: $(shell find core/packages/components/src -type f)
 	pnpm --filter @plone/components build
 
+# The add-on imports the shared core from its build, which a fresh checkout
+# does not have.
+../packages/casestudy/dist: $(shell find ../packages/casestudy/src -type f)
+	pnpm --filter @plone-collective/casestudy build
+
 .PHONY: build-deps
-build-deps: core/packages/registry/dist core/packages/components/dist ## Build dependencies
+build-deps: core/packages/registry/dist core/packages/components/dist ../packages/casestudy/dist ## Build dependencies
 
 .PHONY: i18n
 i18n: ## Sync i18n
@@ -141,7 +146,7 @@ storybook-start: ## Start Storybook server on port 6006
 	pnpm run storybook $(STORYBOOK_ARGS)
 
 .PHONY: storybook-build
-storybook-build: ## Build Storybook
+storybook-build: ../packages/casestudy/dist ## Build Storybook
 	@echo "$(GREEN)==> Build Storybook$(RESET)"
 	mkdir -p $(STORYBOOK_BUILD_DIR)
 	pnpm run storybook-build -o $(STORYBOOK_BUILD_DIR)

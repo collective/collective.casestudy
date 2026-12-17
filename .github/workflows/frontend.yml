@@ -1,7 +1,8 @@
 name: Frontend CI
 
-# One frontend app: the Volto app in `volto`. Its Makefile has the targets
-# the shared plone/meta workflows call.
+# One frontend app: the Volto app in `volto`, or the Aurora app in
+# `aurora`. Each app's Makefile has the targets the shared plone/meta
+# workflows call.
 
 on:
   workflow_call:

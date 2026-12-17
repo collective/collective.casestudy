@@ -5,17 +5,19 @@
 #     "playwright",
 # ]
 # ///
-"""Capture the screenshots of the documentation, in Volto.
+"""Capture the screenshots of the documentation, in Volto and Plone Aurora.
 
-Start the backend and the Volto frontend first (``make backend-create-site
-EXAMPLE_CONTENT=0``, ``make backend-start``, ``make volto-start``), then run
-``make docs-screenshots`` from the repository root. ``BACKEND_URL``,
-``VOLTO_URL``, ``PLONE_USERNAME`` and ``PLONE_PASSWORD`` point it at another
-site, such as the acceptance server.
+Start the backend and both frontends first (``make backend-create-site
+EXAMPLE_CONTENT=0``, ``make backend-start``, ``make volto-start``, ``make
+aurora-start``), then run ``make docs-screenshots`` from the repository root.
+``BACKEND_URL``, ``VOLTO_URL``, ``AURORA_URL``, ``PLONE_USERNAME`` and
+``PLONE_PASSWORD`` point it at another site, such as the acceptance server,
+and ``FRONTENDS`` (``volto,aurora``) picks the frontends to photograph.
 
 The script prepares its content through the REST API: an organization, the
 Plone Foundation, and a case study of it, the new Plone.org, with the images
-that Storybook uses. The browser only opens screens and photographs them. The
+that Storybook uses, both published. The browser only opens screens and
+photographs them: Volto as the site owner, Aurora as a visitor. The
 window is 1180 pixels wide, and each image is scaled down to 740 pixels, as
 the Plone documentation style guide asks.
 """
@@ -35,6 +37,8 @@ import urllib.request
 
 BACKEND = os.environ.get("BACKEND_URL", "http://localhost:8080/Plone")
 VOLTO = os.environ.get("VOLTO_URL", "http://localhost:3000")
+AURORA = os.environ.get("AURORA_URL", "http://localhost:3100")
+FRONTENDS = os.environ.get("FRONTENDS", "volto,aurora").split(",")
 USERNAME = os.environ.get("PLONE_USERNAME", "admin")
 PASSWORD = os.environ.get("PLONE_PASSWORD", "admin")
 
@@ -146,6 +150,25 @@ def add_preview_image(token: str, path: str, name: str, title: str) -> None:
     api("PATCH", path, token, {"preview_image_link": image["UID"]})
 
 
+def publish(token: str, path: str) -> None:
+    """Make a content item public, unless it is public already.
+
+    The workflow of case studies has no ``publish`` transition: ``list``
+    makes them public.
+
+    :param token: The JSON Web Token of the user.
+    :param path: The path of the content item.
+    """
+    for transition in ("publish", "list"):
+        try:
+            api("POST", f"{path}/@workflow/{transition}", token)
+        except urllib.error.HTTPError as error:
+            if error.code not in (400, 404):
+                raise
+        else:
+            return
+
+
 def prepare(token: str) -> None:
     """Create the content of the screenshots.
 
@@ -195,6 +218,8 @@ def prepare(token: str) -> None:
     add_preview_image(
         token, "/plone-org", "screenshot-plone-org.png", "The home page of Plone.org"
     )
+    publish(token, "/plone-foundation")
+    publish(token, "/plone-org")
 
 
 #: Waits until every image of the page has loaded, or failed to.
@@ -240,25 +265,52 @@ def main() -> None:
         page = context.new_page()
         page.set_default_timeout(TIMEOUT)
 
-        page.goto(f"{VOLTO}/plone-org")
-        page.locator(".casestudy-metadata-block").wait_for()
-        save(page, "volto-case-study", full_page=True)
-
-        page.goto(f"{VOLTO}/plone-foundation")
-        page.get_by_role("heading", name="Case studies").wait_for()
-        save(page, "volto-organization", full_page=True)
-
-        page.goto(f"{VOLTO}/add?type=CaseStudy")
-        page.locator(".block-editor-case_study_metadata").wait_for()
-        save(page, "volto-add-case-study")
-
-        page.goto(f"{VOLTO}/controlpanel/case_study")
-        page.get_by_role("button", name="Add Term").first.wait_for()
-        page.locator(".tabular.menu").get_by_text("Organization", exact=True).click()
-        page.get_by_text("Industries").first.wait_for()
-        save(page, "volto-controlpanel")
+        if "volto" in FRONTENDS:
+            capture_volto(page)
+        if "aurora" in FRONTENDS:
+            visitor = browser.new_context(viewport=VIEWPORT).new_page()
+            visitor.set_default_timeout(TIMEOUT)
+            capture_aurora(visitor)
 
         browser.close()
+
+
+def capture_volto(page: Page) -> None:
+    """Photograph the views and forms of Volto, as the site owner.
+
+    :param page: A page whose context has the session of the site owner.
+    """
+    page.goto(f"{VOLTO}/plone-org")
+    page.locator(".casestudy-metadata-block").wait_for()
+    save(page, "volto-case-study", full_page=True)
+
+    page.goto(f"{VOLTO}/plone-foundation")
+    page.get_by_role("heading", name="Case studies").wait_for()
+    save(page, "volto-organization", full_page=True)
+
+    page.goto(f"{VOLTO}/add?type=CaseStudy")
+    page.locator(".block-editor-case_study_metadata").wait_for()
+    save(page, "volto-add-case-study")
+
+    page.goto(f"{VOLTO}/controlpanel/case_study")
+    page.get_by_role("button", name="Add Term").first.wait_for()
+    page.locator(".tabular.menu").get_by_text("Organization", exact=True).click()
+    page.get_by_text("Industries").first.wait_for()
+    save(page, "volto-controlpanel")
+
+
+def capture_aurora(visitor: Page) -> None:
+    """Photograph the views of Plone Aurora, as a visitor.
+
+    :param visitor: A page without a session.
+    """
+    visitor.goto(f"{AURORA}/plone-org")
+    visitor.locator(".casestudy-metadata-block").wait_for()
+    save(visitor, "aurora-case-study", full_page=True)
+
+    visitor.goto(f"{AURORA}/plone-foundation")
+    visitor.get_by_role("heading", name="Case studies").wait_for()
+    save(visitor, "aurora-organization", full_page=True)
 
 
 if __name__ == "__main__":

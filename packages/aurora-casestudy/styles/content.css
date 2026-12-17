@@ -1,0 +1,433 @@
+/*
+ * The styles of the views and blocks of collective.casestudy in Plone
+ * Aurora. Aurora loads them in the `plone-content` layer, in the Public UI
+ * and in the editor. Every selector is inside `:where()`, so a theme
+ * overrides any of them. The custom properties are those of the Volto
+ * add-on: a theme sets the same values for both frontends.
+ */
+
+:where(:root) {
+  --organization-logo-max-width: 400px;
+  --organization-logo-background-color: transparent;
+  --organization-logo-size-small: 200px;
+  --organization-logo-size-medium: 300px;
+  --organization-logo-size-large: 400px;
+  --verified-badge-fill: transparent;
+  --verified-badge-stroke: #07461c;
+  --organization-header-border-color: var(--border, #cccccc);
+  --provider-about-max-width: 800px;
+  --info-block-border-width: 5px;
+  --info-block-border-color: var(--border, #cccccc);
+  --info-block-title-font-size: 13px;
+  --info-block-gap: 20px;
+  --info-block-margin-bottom: 20px;
+  --info-block-inline-gap: 5px;
+  --info-block-list-indent: 20px;
+  --info-block-list-item-gap: 2px;
+  --case-studies-max-width: 1024px;
+  --case-studies-band-padding: 50px 0;
+  --case-studies-band-margin: 30px 0;
+  --case-studies-provided-background-color: var(--muted, #eeeeee);
+  --case-studies-received-background-color: var(--muted, #dddddd);
+  --case-study-card-min-width: 260px;
+  --case-study-card-gap: 1.5em;
+  --case-study-link-gap: 0.5em;
+  --case-study-image-aspect-ratio: 16 / 10;
+  --case-study-description-lines: 3;
+  --case-study-card-padding: 1em 1.25em 1.25em;
+  --case-study-card-background-color: var(--card, #ffffff);
+  --case-study-card-image-background-color: var(--muted, #eeeeee);
+  --case-study-card-color: var(--card-foreground, #222222);
+  --case-study-card-description-color: var(--muted-foreground, #555555);
+  --case-study-card-title-font-size: 1.1em;
+  --case-study-card-border: 1px solid rgb(0 0 0 / 8%);
+  --case-study-card-radius: 8px;
+  --case-study-card-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+  --case-study-card-shadow-hover: 0 8px 20px rgb(0 0 0 / 18%);
+  --case-study-card-lift: -3px;
+  --case-study-card-focus-outline: 2px solid #007bc1;
+  --casestudy-metadata-gap: 20px;
+  --casestudy-metadata-columns-desktop: 4;
+  --casestudy-metadata-columns-tablet: 2;
+  --casestudy-metadata-columns-mobile: 1;
+  --casestudy-metadata-image-max-height: 600px;
+  --casestudy-metadata-compact-max-width: 450px;
+}
+
+/* Information boxes */
+
+:where(.info-box) {
+  border-top: var(--info-block-border-width) solid
+    var(--info-block-border-color);
+  margin-bottom: var(--info-block-margin-bottom);
+}
+
+:where(.info-box > .blockTitle) {
+  padding: 10px 0;
+  margin: 0;
+  font-size: var(--info-block-title-font-size);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+:where(.info-box > p, .info-box > div) {
+  margin: 0;
+}
+
+:where(.info-box > ul) {
+  margin: 0;
+  padding-inline-start: var(--info-block-list-indent);
+}
+
+:where(.info-box li) {
+  margin-bottom: var(--info-block-list-item-gap);
+}
+
+:where(.addressLine, .contactLine, .countryLine, .industryLine, .startLine) {
+  display: block;
+}
+
+:where(.addressInline) {
+  display: inline-block;
+  padding-right: var(--info-block-inline-gap);
+}
+
+:where(.organizationInfoBlocks, .providerInfoBlocks) {
+  display: flex;
+  flex-flow: row wrap;
+  padding: 10px 0;
+  gap: var(--info-block-gap);
+}
+
+:where(.organizationInfoBlock, .providerInfoBlock) {
+  flex: 1;
+}
+
+:where(.organization-info, .provider-info) {
+  padding: 10px 0;
+  margin-block: 10px;
+}
+
+/* Organizations */
+
+:where(.organizationHeader) {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--organization-header-border-color);
+}
+
+:where(.organizationHeader .organizationLogo) {
+  flex: 0 0 auto;
+  padding: 20px;
+}
+
+:where(.organizationSummary) {
+  flex: 1 1 20rem;
+}
+
+:where(.organizationLabel) {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+:where(.organizationTitle) {
+  margin: 0;
+  font-size: 2em;
+}
+
+:where(.organizationDescription) {
+  margin-top: 5px;
+}
+
+:where(.organizationLogo figure) {
+  --organization-logo-width: var(--organization-logo-max-width);
+
+  padding: 0 10px;
+  margin: 0;
+  background: var(--organization-logo-background-color);
+}
+
+:where(.organizationLogo img) {
+  max-width: min(100%, var(--organization-logo-width));
+  height: auto;
+}
+
+:where(.organizationLogo .align-center) {
+  display: flex;
+  justify-content: center;
+}
+
+:where(.organizationLogo .size-small) {
+  --organization-logo-width: var(--organization-logo-size-small);
+}
+
+:where(.organizationLogo .size-medium) {
+  --organization-logo-width: var(--organization-logo-size-medium);
+}
+
+:where(.organizationLogo .size-large) {
+  --organization-logo-width: var(--organization-logo-size-large);
+}
+
+:where(.socialNetworks ul) {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0.5em 0 0;
+  gap: 0.5em 1em;
+  list-style: none;
+}
+
+:where(.socialNetworks.align-center ul) {
+  justify-content: center;
+}
+
+:where(.socialNetworks.align-right ul) {
+  justify-content: flex-end;
+}
+
+:where(.socialNetworks.size-small) {
+  font-size: 0.75em;
+}
+
+:where(.socialNetworks.size-large) {
+  font-size: 1.5em;
+}
+
+:where(.verified-badge) {
+  vertical-align: middle;
+}
+
+:where(.organization-link) {
+  display: inline-flex;
+  align-items: center;
+}
+
+:where(.organization-link .organization-logo) {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+:where(.organization-list) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 1em;
+}
+
+:where(.provider-view .providerAboutSection) {
+  max-width: var(--provider-about-max-width);
+  margin-inline: auto;
+}
+
+/* Case studies of an organization */
+
+:where(.case-studies.full) {
+  padding: var(--case-studies-band-padding);
+  margin: var(--case-studies-band-margin);
+}
+
+:where(.case-studies.full.provided) {
+  background-color: var(--case-studies-provided-background-color);
+}
+
+:where(.case-studies.full.received) {
+  background-color: var(--case-studies-received-background-color);
+}
+
+:where(.case-studies.full .case-studies-group) {
+  width: 100%;
+  max-width: var(--case-studies-max-width);
+  margin-inline: auto;
+}
+
+:where(.case-studies-list) {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  gap: var(--case-study-card-gap);
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(var(--case-study-card-min-width), 1fr)
+  );
+  list-style: none;
+}
+
+:where(.case-study) {
+  display: flex;
+}
+
+:where(.case-study-link) {
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  flex-direction: column;
+  border: var(--case-study-card-border);
+  border-radius: var(--case-study-card-radius);
+  background-color: var(--case-study-card-background-color);
+  box-shadow: var(--case-study-card-shadow);
+  color: var(--case-study-card-color);
+  text-decoration: none;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+:where(.case-study-link:hover, .case-study-link:focus-visible) {
+  box-shadow: var(--case-study-card-shadow-hover);
+  transform: translateY(var(--case-study-card-lift));
+}
+
+:where(.case-study-link:focus-visible) {
+  outline: var(--case-study-card-focus-outline);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.case-study-link) {
+    transition: none;
+  }
+
+  :where(.case-study-link:hover, .case-study-link:focus-visible) {
+    transform: none;
+  }
+}
+
+:where(.case-study-image) {
+  display: block;
+  border-bottom: var(--case-study-card-border);
+  background-color: var(--case-study-card-image-background-color);
+}
+
+:where(.case-study-image img) {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--case-study-image-aspect-ratio);
+  object-fit: cover;
+  object-position: top;
+}
+
+:where(.case-study-body) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--case-study-card-padding);
+  gap: var(--case-study-link-gap);
+}
+
+:where(.case-study-title) {
+  display: block;
+  font-size: var(--case-study-card-title-font-size);
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+:where(.case-study-description) {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  color: var(--case-study-card-description-color);
+  -webkit-line-clamp: var(--case-study-description-lines);
+}
+
+/* Metadata blocks */
+
+:where(.preview-image) {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:where(.casestudy-metadata-block) {
+  margin-bottom: var(--casestudy-metadata-gap);
+}
+
+:where(.casestudy-metadata-block .website-image) {
+  margin: 0;
+}
+
+:where(.casestudy-metadata-block.layout-full) {
+  --casestudy-metadata-columns: var(--casestudy-metadata-columns-desktop);
+
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--casestudy-metadata-gap);
+}
+
+:where(.casestudy-metadata-block.layout-full .preview-image) {
+  width: 100%;
+  max-height: var(--casestudy-metadata-image-max-height);
+  object-fit: cover;
+  object-position: top;
+}
+
+:where(.casestudy-metadata-block.layout-full .metadata-boxes) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--casestudy-metadata-gap);
+}
+
+:where(.casestudy-metadata-block.layout-full .metadata-box) {
+  flex: 0 0
+    calc(
+      (
+          100% - (var(--casestudy-metadata-columns) - 1) *
+            var(--casestudy-metadata-gap)
+        ) /
+        var(--casestudy-metadata-columns)
+    );
+  margin-bottom: 0;
+}
+
+@container content (max-width: 767px) {
+  :where(.casestudy-metadata-block.layout-full) {
+    --casestudy-metadata-columns: var(--casestudy-metadata-columns-tablet);
+  }
+}
+
+@container content (max-width: 479px) {
+  :where(.casestudy-metadata-block.layout-full) {
+    --casestudy-metadata-columns: var(--casestudy-metadata-columns-mobile);
+  }
+}
+
+/* In Aurora, an aside sits on its side of the column; it doesn't float. */
+:where(.casestudy-metadata-block.layout-compact, .organization-metadata-block) {
+  width: fit-content;
+  max-width: min(100%, var(--casestudy-metadata-compact-max-width));
+  margin-inline-start: auto;
+}
+
+:where(.casestudy-metadata-block.layout-compact .website-image) {
+  margin-bottom: 1em;
+}
+
+:where(.organization-metadata) {
+  margin: 0;
+}
+
+:where(.organization-metadata .metadata-row) {
+  border-top: 1px solid var(--info-block-border-color);
+  margin-bottom: 0.75em;
+}
+
+:where(.organization-metadata dt) {
+  padding-top: 0.5em;
+  font-size: var(--info-block-title-font-size);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+:where(.organization-metadata dd) {
+  margin: 0;
+}

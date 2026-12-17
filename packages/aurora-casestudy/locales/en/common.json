@@ -1,0 +1,33 @@
+{
+  "casestudy": {
+    "about": "About",
+    "address": "Address",
+    "caseStudies": "Case studies",
+    "contact": "Contact",
+    "contactEmail": "Contact Email",
+    "contactPerson": "Contact Person",
+    "contactPhone": "Contact Phone Number",
+    "country": "Country",
+    "industry": "Industry",
+    "logo": "Logo of {{title}}",
+    "organizationSize": "Organization Size",
+    "organizations": "Organizations",
+    "projects": "Projects",
+    "provider": "Provider",
+    "providers": "Providers",
+    "services": "Services",
+    "since": "Since",
+    "socialLinks": "Social networks",
+    "term": "Term",
+    "title": "Title",
+    "titleDescription": "Shown to editors and visitors. Safe to change.",
+    "token": "Token",
+    "tokenDescription": "Stored on the content. Changing it orphans the content already using it.",
+    "usage": "Usage",
+    "verified": "Verified provider",
+    "versions": "Versions",
+    "visitWebsite": "Visit external website",
+    "website": "Website",
+    "what": "What"
+  }
+}

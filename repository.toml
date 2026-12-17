@@ -7,9 +7,9 @@ version = "version.txt"
 version_format = "semver"
 container_images_prefix = "ghcr.io/collective/collective.casestudy"
 compose = ["docker-compose.yml"]
-description = "Showcase how organizations use Plone: case studies, organizations and service providers, for Plone sites with Volto."
+description = "Showcase how organizations use Plone: case studies, organizations and service providers, for Plone sites with Volto or Aurora."
 documentation_url = "https://collective.github.io/collective.casestudy/"
-keywords = ["plone", "volto", "volto-addon", "case-study", "showcase", "provider", "organization"]
+keywords = ["plone", "volto", "volto-addon", "aurora", "aurora-addon", "case-study", "showcase", "provider", "organization"]
 
 [repository.towncrier]
 # The heading of the repository itself in CHANGELOG.md
@@ -28,6 +28,12 @@ name = "volto"
 type = "node-volto"
 path = "volto"
 changelog_package = "@plone-collective/volto-casestudy"
+
+[[app]]
+name = "aurora"
+type = "node-aurora"
+path = "aurora"
+changelog_package = "@plone-collective/aurora-casestudy"
 
 # The packages, each in packages/, and the apps that install them
 [[package]]
@@ -64,6 +70,46 @@ apps = ["volto"]
 [[package.media]]
 url = "https://raw.githubusercontent.com/collective/collective.casestudy/main/docs/docs/_static/screenshots/volto-case-study.png"
 caption = "A case study in Volto, with its screenshot, its metadata and the organizations behind it"
+
+[package.publishing]
+# Use trusted publishing for this package: .github/workflows/release.yml
+# publishes it when repoplone release creates the GitHub release
+mode = "trusted"
+
+[[package]]
+type = "node-aurora"
+name = "@plone-collective/aurora-casestudy"
+path = "packages/aurora-casestudy"
+code_path = "."
+changelog = "packages/aurora-casestudy/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/aurora-casestudy"
+towncrier.settings = "packages/aurora-casestudy/towncrier.toml"
+apps = ["aurora"]
+
+[[package.media]]
+url = "https://raw.githubusercontent.com/collective/collective.casestudy/main/docs/docs/_static/screenshots/aurora-case-study.png"
+caption = "A case study in Plone Aurora, with its screenshot, its metadata and the organizations behind it"
+
+[package.publishing]
+# Use trusted publishing for this package: .github/workflows/release.yml
+# publishes it when repoplone release creates the GitHub release
+mode = "trusted"
+
+[[package]]
+type = "node"
+name = "@plone-collective/casestudy"
+path = "packages/casestudy"
+code_path = "src"
+changelog = "packages/casestudy/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/casestudy"
+towncrier.settings = "packages/casestudy/towncrier.toml"
+apps = ["volto", "aurora"]
+
+[[package.media]]
+url = "https://raw.githubusercontent.com/collective/collective.casestudy/main/docs/docs/_static/screenshots/aurora-organization.png"
+caption = "An organization in Plone Aurora: the Volto and Aurora add-ons share the content types and helpers of this package"
 
 [package.publishing]
 # Use trusted publishing for this package: .github/workflows/release.yml

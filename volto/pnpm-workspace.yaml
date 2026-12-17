@@ -3,6 +3,7 @@ packages:
   - 'core/packages/*'
   # The packages of this repository that the Volto app uses
   - '../packages/volto-casestudy'
+  - '../packages/casestudy'
   # Add-ons checked out in packages/ by mrs-developer, if any
   - 'packages/*'
   - 'packages/**/packages/*'

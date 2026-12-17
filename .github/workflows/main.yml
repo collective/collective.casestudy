@@ -42,6 +42,25 @@ jobs:
       contents: read
       packages: write
 
+  aurora:
+    uses: ./.github/workflows/frontend.yml
+    needs:
+        - config
+    with:
+        name: Aurora
+        base-tag: ${{ needs.config.outputs.base-tag }}
+        image-name-prefix: ${{ needs.config.outputs.image-name-prefix }}
+        image-name-suffix: aurora
+        node-version: ${{ needs.config.outputs.node-version }}
+        build-args: |
+          AURORA_VERSION=${{ needs.config.outputs.aurora-version }}
+        working-directory: aurora
+        frontend-url: http://localhost:3100
+    if: ${{ needs.config.outputs.aurora == 'true' }}
+    permissions:
+      contents: read
+      packages: write
+
   storybook:
     name: "Storybook"
     uses: ./.github/workflows/storybook.yml
@@ -91,6 +110,7 @@ jobs:
       - config
       - backend
       - volto
+      - aurora
       - storybook
       - docs
       - deploy-docs
@@ -103,6 +123,7 @@ jobs:
           echo '| config | ${{ needs.config.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| backend | ${{ needs.backend.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| volto | ${{ needs.volto.result }} |' >> $GITHUB_STEP_SUMMARY
+          echo '| aurora | ${{ needs.aurora.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| storybook | ${{ needs.storybook.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| docs | ${{ needs.docs.result }} |' >> $GITHUB_STEP_SUMMARY
           echo '| deploy-docs | ${{ needs.deploy-docs.result }} |' >> $GITHUB_STEP_SUMMARY

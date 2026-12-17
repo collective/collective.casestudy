@@ -1,6 +1,7 @@
 name: Storybook
-# The repository's Storybook: the Volto add-on's stories, built with the
-# Volto app. With `artifacts-store`, uploads the build for the published site
+# The repository's Storybook: the Aurora app's, with the Volto app's composed
+# in `volto/`. Builds both, tests every story of both, and, with
+# `artifacts-store`, uploads the build for the published site
 # (docs-publish.yml).
 on:
   workflow_call:
@@ -37,14 +38,28 @@ jobs:
       - name: Setup uv
         uses: plone/meta/.github/actions/setup_uv@2.x
 
+      # Each app is a pnpm workspace of its own, with its own pnpm version.
       - name: Setup the Volto app
         uses: plone/meta/.github/actions/setup_frontend@2.x
         with:
           node-version: ${{ inputs.node-version }}
           working-directory: volto
 
-      - name: Build the Storybook
+      - name: Setup the Aurora app
+        uses: plone/meta/.github/actions/setup_frontend@2.x
+        with:
+          node-version: ${{ inputs.node-version }}
+          working-directory: aurora
+
+      - name: Build the Storybooks
         run: make storybook-build
+
+      - name: Install the browser of the story tests
+        working-directory: aurora
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Test the stories
+        run: make storybook-test
 
       - name: Compute artifact name
         id: artifact-name
