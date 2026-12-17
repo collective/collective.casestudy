@@ -46,8 +46,9 @@ url = "https://raw.githubusercontent.com/collective/collective.casestudy/main/do
 caption = "The Case Study control panel, where a site manager edits the industries, services and usages offered to editors"
 
 [package.publishing]
-# repoplone release uploads the package
-mode = "local"
+# Use trusted publishing for this package: .github/workflows/release.yml
+# publishes it when repoplone release creates the GitHub release
+mode = "trusted"
 
 [[package]]
 type = "node-volto"
@@ -65,5 +66,6 @@ url = "https://raw.githubusercontent.com/collective/collective.casestudy/main/do
 caption = "A case study in Volto, with its screenshot, its metadata and the organizations behind it"
 
 [package.publishing]
-# repoplone release uploads the package
-mode = "local"
+# Use trusted publishing for this package: .github/workflows/release.yml
+# publishes it when repoplone release creates the GitHub release
+mode = "trusted"

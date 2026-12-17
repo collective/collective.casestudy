@@ -1,0 +1,1 @@
+Published `collective.casestudy` and `@plone-collective/volto-casestudy` with trusted publishing: `repoplone release` prepares the release, and the `Release` workflow publishes the packages to PyPI and npm, read with the `packages` action of repoplone. CI reads the settings and the changed apps with the `settings` action of repoplone. @ericof

@@ -106,3 +106,19 @@ Add a step to that script for a new screenshot, rather than capturing it by hand
 Every change needs a news fragment, in the `news/` folder of the package it changes, or in the `news/` folder at the root for the repository itself.
 Name it `<issue>.<type>`, where the type is `breaking`, `feature`, `bugfix`, `internal`, `documentation`, or `tests`.
 The release of the project builds the change logs from them.
+
+## 🚢 Release
+
+A maintainer releases every package together, with one version, using [repoplone](https://github.com/plone/repoplone).
+
+```shell
+uvx --prerelease=allow repoplone release a
+```
+
+Both packages use trusted publishing, so `repoplone release` uploads nothing.
+It bumps the versions, builds the change logs from the news fragments, tags the release, and creates the GitHub release.
+The GitHub release starts `.github/workflows/release.yml`, which reads the trusted packages with the `packages` action of repoplone and publishes them: `collective.casestudy` to PyPI and `@plone-collective/volto-casestudy` to npm.
+Neither registry needs a token: each package has a trusted publisher for this repository, the workflow `release.yml`, and the environment `release`.
+
+To publish a release again after a failure, run the workflow `Release` by hand from `main`, with the tag of the release.
+Versions already on a registry are skipped.

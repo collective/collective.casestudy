@@ -1,7 +1,7 @@
 name: "Compute Config variables"
 
 # The apps (backend, volto), their versions, image names and watched paths
-# come from repository.toml, through `repoplone settings github-outputs`.
+# come from repository.toml, through the `settings` action of repoplone.
 
 on:
   workflow_call:
@@ -53,48 +53,32 @@ jobs:
   config:
     runs-on: ubuntu-latest
     outputs:
-      backend: ${{ steps.filter.outputs.backend == 'true' || steps.filter.outputs.ci == 'true' }}
-      volto: ${{ steps.filter.outputs.volto == 'true' || steps.filter.outputs.ci == 'true' }}
+      backend: ${{ steps.vars.outputs.backend == 'true' || steps.vars.outputs.ci == 'true' }}
+      volto: ${{ steps.vars.outputs.volto == 'true' || steps.vars.outputs.ci == 'true' }}
       # GitHub Pages publishes the documentation and the Storybook as one
       # site, so when either changes on main both are built: the site never
       # ships half of a change.
-      storybook: ${{ steps.filter.outputs.storybook == 'true' || steps.filter.outputs.ci == 'true' || steps.deploy-docs.outputs.deploy-docs == 'true' }}
-      docs: ${{ steps.filter.outputs.docs == 'true' || steps.filter.outputs.ci == 'true' || steps.deploy-docs.outputs.deploy-docs == 'true' }}
+      storybook: ${{ steps.vars.outputs.storybook == 'true' || steps.vars.outputs.ci == 'true' || steps.deploy-docs.outputs.deploy-docs == 'true' }}
+      docs: ${{ steps.vars.outputs.docs == 'true' || steps.vars.outputs.ci == 'true' || steps.deploy-docs.outputs.deploy-docs == 'true' }}
       deploy-docs: ${{ steps.deploy-docs.outputs.deploy-docs }}
       base-tag: ${{ steps.vars.outputs.base-tag }}
       image-name-prefix: ${{ steps.repoplone.outputs.image-name-prefix }}
-      plone-version: ${{ steps.repoplone.outputs.backend-version }}
-      volto-version: ${{ steps.repoplone.outputs.volto-volto-version }}
+      plone-version: ${{ steps.vars.outputs.plone-version }}
+      volto-version: ${{ steps.vars.outputs.volto-version }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup uv
-        uses: plone/meta/.github/actions/setup_uv@2.x
-        with:
-          python-version: ${{ inputs.python-version }}
-          working-directory: '.'
-
+      # The apps, their versions and image names, and which apps changed: one
+      # filter per app (its folder and the folders of its packages), plus the
+      # folders no app owns.
       - name: Read the repository settings
         id: repoplone
-        shell: bash
-        run: |
-          uvx --prerelease=allow repoplone settings github-outputs >> "$GITHUB_OUTPUT"
-
-      - name: Compute several vars needed for the CI
-        id: vars
-        shell: bash
-        run: |
-          echo "base-tag=sha-$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
-
-      # One filter per component, from repoplone (its folder and the folders
-      # of its packages), plus the folders no component owns.
-      - uses: dorny/paths-filter@v4.0.3
-        id: filter
+        uses: plone/repoplone/actions/settings@2.0.0a5
         with:
-          filters: |
-            ${{ steps.repoplone.outputs.paths-filter }}
+          paths-filter: "true"
+          extra-filters: |
             ci:
               - '.github/workflows/*'
               - 'repository.toml'
@@ -109,24 +93,41 @@ jobs:
               - 'backend/**'
               - 'packages/**'
 
+      - name: Compute several vars needed for the CI
+        id: vars
+        env:
+          CHANGES: ${{ steps.repoplone.outputs.changes }}
+          APPS: ${{ steps.repoplone.outputs.apps-by-name }}
+        shell: bash
+        run: |
+          {
+            echo "base-tag=sha-$(git rev-parse --short HEAD)"
+            for name in backend volto ci storybook docs; do
+              echo "$name=$(jq -r --arg name "$name" 'index($name) != null' <<< "$CHANGES")"
+            done
+            echo "plone-version=$(jq -r '.backend.base_package_version' <<< "$APPS")"
+            echo "volto-version=$(jq -r '.volto.volto_version' <<< "$APPS")"
+          } >> "$GITHUB_OUTPUT"
+
       # Publish on GitHub Pages from main, when the documentation, the
       # Storybook or the CI changed.
       - name: Compute whether to deploy the documentation and Storybook
         id: deploy-docs
         shell: bash
         run: |
-          echo "deploy-docs=${{ github.event.repository.private == false && github.ref == 'refs/heads/main' && (steps.filter.outputs.storybook == 'true' || steps.filter.outputs.docs == 'true' || steps.filter.outputs.ci == 'true') }}" >> "$GITHUB_OUTPUT"
+          echo "deploy-docs=${{ github.event.repository.private == false && github.ref == 'refs/heads/main' && (steps.vars.outputs.storybook == 'true' || steps.vars.outputs.docs == 'true' || steps.vars.outputs.ci == 'true') }}" >> "$GITHUB_OUTPUT"
 
       - name: Test vars
         run: |
           echo "base-tag: ${{ steps.vars.outputs.base-tag }}"
           echo 'image-name-prefix: ${{ steps.repoplone.outputs.image-name-prefix }}'
-          echo 'plone-version: ${{ steps.repoplone.outputs.backend-version }}'
-          echo 'volto-version: ${{ steps.repoplone.outputs.volto-volto-version }}'
+          echo 'plone-version: ${{ steps.vars.outputs.plone-version }}'
+          echo 'volto-version: ${{ steps.vars.outputs.volto-version }}'
+          echo 'changes: ${{ steps.repoplone.outputs.changes }}'
           echo 'event-name: ${{ github.event_name }}'
-          echo 'Paths - backend: ${{ steps.filter.outputs.backend }}'
-          echo 'Paths - volto: ${{ steps.filter.outputs.volto }}'
-          echo 'Paths - ci: ${{ steps.filter.outputs.ci }}'
-          echo 'Paths - storybook: ${{ steps.filter.outputs.storybook }}'
-          echo 'Paths - docs: ${{ steps.filter.outputs.docs }}'
+          echo 'Paths - backend: ${{ steps.vars.outputs.backend }}'
+          echo 'Paths - volto: ${{ steps.vars.outputs.volto }}'
+          echo 'Paths - ci: ${{ steps.vars.outputs.ci }}'
+          echo 'Paths - storybook: ${{ steps.vars.outputs.storybook }}'
+          echo 'Paths - docs: ${{ steps.vars.outputs.docs }}'
           echo 'deploy-docs: ${{ steps.deploy-docs.outputs.deploy-docs }}'
