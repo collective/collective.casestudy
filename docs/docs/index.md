@@ -24,8 +24,23 @@ With it, you can:
 -   🤝 Keep a directory of service providers, with the services they offer, and verify them.
 -   ⚙️ Edit the industries, services, usages, versions, and organization sizes that editors choose from, in a control panel.
 
-(index-frontend-label)=
+(index-backend-label)=
+## 🧭 Install the backend
 
+````{grid} 1 1 1 1
+:gutter: 3
+
+```{grid-item-card} 🐍 Backend
+:link: how-to-guides/install-backend
+:link-type: doc
+:img-top: /_static/screenshots/volto-controlpanel.png
+:img-alt: The Case Study control panel in Volto, with the industries a case study can be filed under.
+
+Install `collective.casestudy`, with the content types, workflows, and control panel, on Plone 6.2.
+```
+````
+
+(index-frontend-label)=
 ## 🧭 Choose your frontend
 
 A Plone site runs one frontend.
@@ -33,7 +48,7 @@ Case Study for Plone has an add-on for each frontend of Plone: Volto, and Plone 
 Install the add-on of the frontend your site runs, together with the backend add-on.
 Both show the same content, with the same settings and styles.
 
-````{grid} 1 1 3 3
+````{grid} 1 1 2 2
 :gutter: 3
 
 ```{grid-item-card} 🌋 Volto
@@ -52,15 +67,6 @@ Install `@plone-collective/volto-casestudy`, for sites on Volto 18 or 19.
 :img-alt: An organization in Plone Aurora, with its logo, address, industry, and its case studies as cards.
 
 Install `@plone-collective/aurora-casestudy`, for sites on Plone Aurora.
-```
-
-```{grid-item-card} 🐍 Backend
-:link: how-to-guides/install-backend
-:link-type: doc
-:img-top: /_static/screenshots/volto-controlpanel.png
-:img-alt: The Case Study control panel in Volto, with the industries a case study can be filed under.
-
-Install `collective.casestudy`, with the content types, workflows, and control panel, on Plone 6.2.
 ```
 ````
 
