@@ -1,23 +1,62 @@
 ---
 myst:
   html_meta:
-    "description": "Case Study Reference"
-    "property=og:description": "Case Study Reference"
-    "property=og:title": "Case Study Reference"
-    "keywords": "Plone, _Case Study,_ reference"
+    "description": "Reference of Case Study for Plone: content types, workflows, control panel, REST API, blocks, and frontend settings."
+    "property=og:description": "Reference of Case Study for Plone: content types, workflows, control panel, REST API, blocks, and frontend settings."
+    "property=og:title": "Reference"
+    "keywords": "Plone, Volto, case study, reference, REST API, blocks, settings"
 ---
 
-# Reference
+# 📋 Reference
 
-This part of the documentation contains reference material, including APIs, configuration values, and environment variables.
+Reference pages describe each part of Case Study for Plone, to look up while you work.
 
-> Reference guides are technical descriptions of the machinery and how to operate it.
-> Reference material is information-oriented.
+````{grid} 1 1 2 2
+:gutter: 3
 
-```{seealso}
-https://diataxis.fr/reference/
+```{grid-item-card} 🗃️ Content types and workflows
+:link: content-types
+:link-type: doc
+
+The fields of case studies and organizations, their behaviors, and their workflows.
 ```
 
-## Configuration
+```{grid-item-card} ⚙️ Control panel
+:link: control-panel
+:link-type: doc
 
--   {doc}`plone:contributing/documentation/themes-and-extensions`
+The settings of the Case Study Settings control panel, and their registry records.
+```
+
+```{grid-item-card} 🔌 REST API
+:link: rest-api
+:link-type: doc
+
+What the REST API adds to organizations and listings.
+```
+
+```{grid-item-card} 🧱 Blocks
+:link: blocks
+:link-type: doc
+
+The Case Study Metadata and Organization Metadata blocks of the Volto add-on.
+```
+
+```{grid-item-card} 🎛️ Frontend settings
+:link: frontend-settings
+:link-type: doc
+
+The settings of the Volto add-on, in `config.settings.casestudy`.
+```
+````
+
+```{toctree}
+:maxdepth: 1
+:hidden: true
+
+content-types
+control-panel
+rest-api
+blocks
+frontend-settings
+```

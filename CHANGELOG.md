@@ -9,7 +9,7 @@
 <!-- towncrier release notes start -->
 ## 2.0.0a6 (2026-11-30)
 
-### Backend
+### collective.casestudy
 
 
 #### New features:
@@ -28,7 +28,7 @@
 
 
 
-### Frontend
+### @plone-collective/volto-casestudy
 
 
 #### Feature
@@ -53,14 +53,14 @@ No significant changes.
 
 ## 2.0.0a5 (2026-10-30)
 
-### Backend
+### collective.casestudy
 
 No significant changes.
 
 
 
 
-### Frontend
+### @plone-collective/volto-casestudy
 
 
 #### Bugfix
@@ -90,7 +90,7 @@ No significant changes.
 
 ## 2.0.0a4 (2026-10-23)
 
-### Backend
+### collective.casestudy
 
 
 #### New features:
@@ -104,7 +104,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-casestudy
 
 
 #### Feature
@@ -122,7 +122,7 @@ No significant changes.
 
 ## 2.0.0a3 (2026-10-02)
 
-### Backend
+### collective.casestudy
 
 
 #### New features:
@@ -131,7 +131,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-casestudy
 
 
 #### Feature
@@ -149,7 +149,7 @@ No significant changes.
 
 ## 2.0.0a2 (2026-10-02)
 
-### Backend
+### collective.casestudy
 
 
 #### Internal:
@@ -158,7 +158,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-casestudy
 
 
 #### Feature
@@ -185,7 +185,7 @@ No significant changes.
 
 ## 2.0.0a1 (2026-09-16)
 
-### Backend
+### collective.casestudy
 
 
 #### Breaking changes:
@@ -236,7 +236,7 @@ No significant changes.
 
 
 
-### Frontend
+### @plone-collective/volto-casestudy
 
 
 #### Breaking

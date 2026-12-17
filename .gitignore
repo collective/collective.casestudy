@@ -3,3 +3,10 @@ node_modules
 /core
 /public
 *.mo
+.*_cache
+# The Storybook, built by `make storybook-build`
+/.storybook-build/
+
+# The virtual environment of the backend app and the docs
+/.venv/
+

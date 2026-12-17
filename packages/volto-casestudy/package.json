@@ -1,0 +1,60 @@
+{
+  "name": "@plone-collective/volto-casestudy",
+  "version": "2.0.0-alpha.6",
+  "description": "Case studies, organizations and service providers for Plone sites with Volto: views, blocks and widgets to showcase how organizations use Plone.",
+  "main": "src/index.ts",
+  "license": "MIT",
+  "keywords": [
+    "volto-addon",
+    "volto",
+    "plone",
+    "react"
+  ],
+  "author": "Érico Andrei",
+  "homepage": "https://collective.github.io/collective.casestudy/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collective/collective.casestudy.git",
+    "directory": "packages/volto-casestudy"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "i18n": "rm -rf build/messages && NODE_ENV=production i18n --addon",
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json"
+  },
+  "theme": "",
+  "addons": [
+    "@plonegovbr/volto-social-media",
+    "@plone-collective/volto-multiworkflow"
+  ],
+  "dependencies": {
+    "@plonegovbr/volto-social-media": "^3.1.0",
+    "@plone-collective/volto-multiworkflow": "^1.0.0-alpha.2",
+    "@plone/components": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "classnames": "2.5.1"
+  },
+  "devDependencies": {
+    "@plone/components": "workspace:*",
+    "@plone/registry": "workspace:*",
+    "@plone/scripts": "workspace:*",
+    "@plone/types": "workspace:*",
+    "@plone/volto": "workspace:*",
+    "@storybook/react": "^8.0.4",
+    "@testing-library/react": "^16.2.0",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "react-intl": "3.12.1",
+    "semantic-ui-react": "2.1.5",
+    "typescript": "^5.7.3",
+    "vitest": "^3.1.2"
+  },
+  "bugs": {
+    "url": "https://github.com/collective/collective.casestudy/issues"
+  }
+}

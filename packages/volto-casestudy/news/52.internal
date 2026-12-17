@@ -1,0 +1,1 @@
+Moved the add-on to `packages/volto-casestudy`, in the repoplone 2.x layout, developed by the Volto app in `volto/`. Releases are made by repoplone, so the release-it configuration is gone, and the package has a README of its own for npm. @ericof

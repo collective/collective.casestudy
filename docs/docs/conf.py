@@ -78,6 +78,8 @@ extensions = [
     "sphinx_reredirects",
     "sphinx_sitemap",
     "sphinx_tippy",
+    "sphinxcontrib.httpdomain",  # plone.restapi
+    "sphinxcontrib.httpexample",  # plone.restapi
     "sphinxcontrib.mermaid",
     "sphinxcontrib.video",
     "sphinxcontrib.youtube",
@@ -100,6 +102,11 @@ linkcheck_ignore = [
     r"^/_static/",
     # Ignore pages that require authentication
     r"https://github.com/collective/collective.casestudy/issues/new",  # requires auth
+    # The Storybook is deployed next to the documentation, only after the
+    # documentation is built and checked.
+    r"https://collective.github.io/collective.casestudy/",
+    # Files on main, such as screenshots, exist only once a change is merged.
+    r"https://raw.githubusercontent.com/collective/collective.casestudy/main/",
     # Ignore github.com pages with anchors
     r"https://github.com/.*#.*",
     # Ignore other specific anchors
@@ -132,7 +139,7 @@ suppress_warnings = []
 # a list of builtin themes.
 html_theme = "plone_sphinx_theme"  # This can be configured
 html_logo = "_static/logo.svg"
-html_favicon = "_static/favicon.svg"
+html_favicon = "_static/favicon.ico"
 # The default value includes icon-links, so override it with that one omitted, and add
 # it to html_theme_options[footer_content_items].
 html_sidebars = {

@@ -1,5 +1,17 @@
 ---
-name: collective.casestudy
+# The local stack: one backend with collective.casestudy and the Plone site
+# `Plone`, and the Volto frontend, behind its profile:
+#   docker compose --profile volto up -d
+# `make stack-start` starts the profiles in STACK_PROFILES, and
+# `make stack-create-site` creates the site, once.
+#
+# Hostname: STACK_VOLTO_HOSTNAME (collective.casestudy.localhost).
+#
+# Each service runs the published image STACK_VERSION (latest), pulled when
+# it is not here yet, and builds it from this checkout only when it can't be
+# pulled. `make stack-build` builds them all from this checkout, from the
+# repository root.
+name: collective-casestudy
 
 services:
   traefik:
@@ -28,9 +40,12 @@ services:
       - --log
       - --api
 
-  frontend:
+  volto:
+    profiles: ["volto"]
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/collective/collective.casestudy}-volto:${STACK_VERSION:-latest}
     build:
-      context: ./frontend
+      context: .
+      dockerfile: volto/Dockerfile
       args:
         - VOLTO_VERSION=${VOLTO_VERSION}
     environment:
@@ -41,17 +56,19 @@ services:
       - traefik.enable=true
       - traefik.constraint-label=public
       # Service
-      - traefik.http.services.svc-frontend.loadbalancer.server.port=3000
+      - traefik.http.services.svc-volto.loadbalancer.server.port=3000
       # Routers
       ## /
-      - traefik.http.routers.rt-frontend.rule=Host(`collective.casestudy.localhost`)
-      - traefik.http.routers.rt-frontend.entrypoints=http
-      - traefik.http.routers.rt-frontend.service=svc-frontend
-      - traefik.http.routers.rt-frontend.middlewares=gzip
+      - traefik.http.routers.rt-volto.rule=Host(`${STACK_VOLTO_HOSTNAME:-collective.casestudy.localhost}`)
+      - traefik.http.routers.rt-volto.entrypoints=http
+      - traefik.http.routers.rt-volto.service=svc-volto
+      - traefik.http.routers.rt-volto.middlewares=gzip
 
   backend:
+    image: ${STACK_IMAGE_PREFIX:-ghcr.io/collective/collective.casestudy}-backend:${STACK_VERSION:-latest}
     build:
-      context: ./backend
+      context: .
+      dockerfile: backend/Dockerfile
       args:
         - PLONE_VERSION=${PLONE_VERSION}
     environment:
@@ -67,11 +84,11 @@ services:
       # Middlewares
       ## VHM rewrite /++api++/
       - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.regex=^/\\+\\+api\\+\\+($$|/.*)"
-      - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.replacement=/VirtualHostBase/http/collective.casestudy.localhost/Plone/++api++/VirtualHostRoot$$1"
+      - "traefik.http.middlewares.mw-backend-vhm-api.replacepathregex.replacement=/VirtualHostBase/http/${STACK_VOLTO_HOSTNAME:-collective.casestudy.localhost}/Plone/++api++/VirtualHostRoot$$1"
 
       ## VHM rewrite /ClassicUI/
       - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.regex=^/ClassicUI($$|/.*)"
-      - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.replacement=/VirtualHostBase/http/collective.casestudy.localhost/Plone/VirtualHostRoot/_vh_ClassicUI$$1"
+      - "traefik.http.middlewares.mw-backend-vhm-classic.replacepathregex.replacement=/VirtualHostBase/http/${STACK_VOLTO_HOSTNAME:-collective.casestudy.localhost}/Plone/VirtualHostRoot/_vh_ClassicUI$$1"
 
       ## Basic Authentication
       ### Note: all dollar signs in the hash need to be doubled for escaping.
@@ -81,12 +98,12 @@ services:
       - traefik.http.middlewares.mw-backend-auth.basicauth.headerField=X-Auth-ClassicUI
       - traefik.http.middlewares.mw-backend-auth.basicauth.users=admin:$$apr1$$uZPT5Fgu$$AmlIdamxT5ipBvPlsdfD70
       # Routers
-      - traefik.http.routers.rt-backend-api.rule=Host(`collective.casestudy.localhost`) && (PathPrefix(`/++api++`))
+      - traefik.http.routers.rt-backend-api.rule=Host(`${STACK_VOLTO_HOSTNAME:-collective.casestudy.localhost}`) && (PathPrefix(`/++api++`))
       - traefik.http.routers.rt-backend-api.entrypoints=http
       - traefik.http.routers.rt-backend-api.service=svc-backend
       - traefik.http.routers.rt-backend-api.middlewares=gzip,mw-backend-vhm-api
       ## /ClassicUI
-      - traefik.http.routers.rt-backend-classic.rule=Host(`collective.casestudy.localhost`) && PathPrefix(`/ClassicUI`)
+      - traefik.http.routers.rt-backend-classic.rule=Host(`${STACK_VOLTO_HOSTNAME:-collective.casestudy.localhost}`) && PathPrefix(`/ClassicUI`)
       - traefik.http.routers.rt-backend-classic.entrypoints=http
       - traefik.http.routers.rt-backend-classic.service=svc-backend
       - traefik.http.routers.rt-backend-classic.middlewares=gzip,mw-backend-auth,mw-backend-vhm-classic

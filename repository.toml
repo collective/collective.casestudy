@@ -1,3 +1,5 @@
+spec_version = "2"
+
 [repository]
 name = "collective.casestudy"
 changelog = "CHANGELOG.md"
@@ -5,30 +7,63 @@ version = "version.txt"
 version_format = "semver"
 container_images_prefix = "ghcr.io/collective/collective.casestudy"
 compose = ["docker-compose.yml"]
+description = "Showcase how organizations use Plone: case studies, organizations and service providers, for Plone sites with Volto."
+documentation_url = "https://collective.github.io/collective.casestudy/"
+keywords = ["plone", "volto", "volto-addon", "case-study", "showcase", "provider", "organization"]
 
 [repository.towncrier]
+# The heading of the repository itself in CHANGELOG.md
 section = "Project"
 settings = "towncrier.toml"
 
-[backend.package]
-name = "collective.casestudy"
+# The apps that develop the packages and build the images
+[[app]]
+name = "backend"
+type = "python-plone"
 path = "backend"
+changelog_package = "collective.casestudy"
+
+[[app]]
+name = "volto"
+type = "node-volto"
+path = "volto"
+changelog_package = "@plone-collective/volto-casestudy"
+
+# The packages, each in packages/, and the apps that install them
+[[package]]
+type = "python-plone"
+name = "collective.casestudy"
+path = "packages/collective-casestudy"
 code_path = "src/collective/casestudy"
-changelog = "backend/CHANGELOG.md"
-towncrier_settings = "backend/pyproject.toml"
-base_package = "Products.CMFPlone"
-publish = true
+changelog = "packages/collective-casestudy/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "collective.casestudy"
+towncrier.settings = "packages/collective-casestudy/pyproject.toml"
+apps = ["backend"]
 
-[frontend.package]
+[[package.media]]
+url = "https://raw.githubusercontent.com/collective/collective.casestudy/main/docs/docs/_static/screenshots/volto-controlpanel.png"
+caption = "The Case Study control panel, where a site manager edits the industries, services and usages offered to editors"
+
+[package.publishing]
+# repoplone release uploads the package
+mode = "local"
+
+[[package]]
+type = "node-volto"
 name = "@plone-collective/volto-casestudy"
-path = "frontend/packages/volto-casestudy"
+path = "packages/volto-casestudy"
 code_path = "src"
-changelog = "frontend/packages/volto-casestudy/CHANGELOG.md"
-towncrier_settings = "frontend/packages/volto-casestudy/towncrier.toml"
-base_package = "@plone/volto"
-publish = true
+changelog = "packages/volto-casestudy/CHANGELOG.md"
+# The heading of the package in the repository changelog
+towncrier.section = "@plone-collective/volto-casestudy"
+towncrier.settings = "packages/volto-casestudy/towncrier.toml"
+apps = ["volto"]
 
-[cookieplone]
-template = "monorepo_addon"
-template_version = "f4f4d415d32271d41fb87d374b0f807767c1f1b3"
-generated_date = "2026-08-04 15:43:32"
+[[package.media]]
+url = "https://raw.githubusercontent.com/collective/collective.casestudy/main/docs/docs/_static/screenshots/volto-case-study.png"
+caption = "A case study in Volto, with its screenshot, its metadata and the organizations behind it"
+
+[package.publishing]
+# repoplone release uploads the package
+mode = "local"
