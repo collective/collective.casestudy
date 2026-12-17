@@ -9,6 +9,13 @@
 
 <!-- towncrier release notes start -->
 
+## 2.0.0b1 (2026-12-17)
+
+
+### Internal
+
+- Moved the package to `packages/collective-casestudy`, in the repoplone 2.x layout; the `backend` app of the repository, `demo`, installs it from there and owns the acceptance layer of the frontend. The change log names the types of change as the other packages do. @ericof [#52](https://github.com/collective/collective.casestudy/issues/52)
+
 ## 2.0.0a6 (2026-11-30)
 
 

@@ -8,6 +8,14 @@
 
 <!-- towncrier release notes start -->
 
+## 2.0.0-beta.1 (2026-12-17)
+
+
+### Internal
+
+- Moved the add-on to `packages/volto-casestudy`, in the repoplone 2.x layout, developed by the Volto app in `volto/`. Releases are made by repoplone, so the release-it configuration is gone, and the package has a README of its own for npm. @ericof [#52](https://github.com/collective/collective.casestudy/issues/52)
+- Take the settings and the helpers that render nothing from `@plone-collective/casestudy`, which the Plone Aurora add-on shares. @ericof [#55](https://github.com/collective/collective.casestudy/issues/55)
+
 ## 2.0.0-alpha.6 (2026-11-30)
 
 

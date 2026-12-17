@@ -1,1 +1,0 @@
-The backend `Makefile` no longer echoes every command it runs, and the Volto image activates pnpm with `corepack prepare` alone, without the `corepack use` step. @ericof

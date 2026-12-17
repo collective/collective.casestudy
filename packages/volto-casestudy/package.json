@@ -1,6 +1,6 @@
 {
   "name": "@plone-collective/volto-casestudy",
-  "version": "2.0.0-alpha.6",
+  "version": "2.0.0-beta.1",
   "description": "Case studies, organizations and service providers for Plone sites with Volto: views, blocks and widgets to showcase how organizations use Plone.",
   "main": "src/index.ts",
   "license": "MIT",
@@ -10,7 +10,7 @@
     "plone",
     "react"
   ],
-  "author": "Érico Andrei",
+  "author": "\u00c9rico Andrei",
   "homepage": "https://collective.github.io/collective.casestudy/",
   "repository": {
     "type": "git",

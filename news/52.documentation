@@ -1,1 +1,0 @@
-Published the documentation and the Storybook as one GitHub Pages site, with the Storybook under `/storybook/`, and wrote the documentation: tutorial, installation and configuration guides, reference and concepts, with screenshots from `make docs-screenshots`. The documentation builds with the virtual environment at the root of the repository. @ericof

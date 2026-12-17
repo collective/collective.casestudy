@@ -1,6 +1,6 @@
 {
   "name": "@plone-collective/casestudy",
-  "version": "1.0.0-alpha.0",
+  "version": "2.0.0-beta.1",
   "description": "The frontend-neutral core of collective.casestudy: the content types, settings and helpers that the Volto and Aurora add-ons share.",
   "license": "MIT",
   "type": "module",
@@ -10,7 +10,7 @@
     "aurora",
     "case-study"
   ],
-  "author": "Érico Andrei",
+  "author": "\u00c9rico Andrei",
   "homepage": "https://collective.github.io/collective.casestudy/",
   "repository": {
     "type": "git",

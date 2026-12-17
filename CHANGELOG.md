@@ -7,6 +7,58 @@
 -->
 
 <!-- towncrier release notes start -->
+## 2.0.0b1 (2026-12-17)
+
+### collective.casestudy
+
+
+#### Internal
+
+- Moved the package to `packages/collective-casestudy`, in the repoplone 2.x layout; the `backend` app of the repository, `demo`, installs it from there and owns the acceptance layer of the frontend. The change log names the types of change as the other packages do. @ericof [#52](https://github.com/collective/collective.casestudy/issues/52)
+
+### @plone-collective/volto-casestudy
+
+
+#### Internal
+
+- Moved the add-on to `packages/volto-casestudy`, in the repoplone 2.x layout, developed by the Volto app in `volto/`. Releases are made by repoplone, so the release-it configuration is gone, and the package has a README of its own for npm. @ericof [#52](https://github.com/collective/collective.casestudy/issues/52)
+- Take the settings and the helpers that render nothing from `@plone-collective/casestudy`, which the Plone Aurora add-on shares. @ericof [#55](https://github.com/collective/collective.casestudy/issues/55)
+
+### @plone-collective/aurora-casestudy
+
+
+#### Feature
+
+- Add `@plone-collective/aurora-casestudy`, the Plone Aurora add-on: the views of case studies, organizations and service providers, the Case Study Metadata and Organization Metadata blocks, the case studies of an organization, and the widget of the vocabularies, with stories and tests. @ericof [#55](https://github.com/collective/collective.casestudy/issues/55)
+
+### @plone-collective/casestudy
+
+
+#### Feature
+
+- Add `@plone-collective/casestudy`, the types, settings and helpers that the Volto and Plone Aurora add-ons share. @ericof [#55](https://github.com/collective/collective.casestudy/issues/55)
+
+### Project
+
+
+#### Feature
+
+- Add the Plone Aurora app, `aurora/`, with its acceptance tests, its container image and its service in the local stack; compose the Volto Storybook into the Aurora Storybook. @ericof [#55](https://github.com/collective/collective.casestudy/issues/55)
+
+
+#### Internal
+
+- Aligned the repository with the repoplone 2.x layout: `repository.toml` follows specification 2, with apps, a description, keywords, the documentation address and a screenshot per package; the backend app is the `demo` project and the Volto app lives in `volto/`; the acceptance tests use Playwright instead of Cypress; CI, the VS Code settings and the local stack follow the new structure; and the root change log names each package instead of Backend and Frontend. @ericof [#52](https://github.com/collective/collective.casestudy/issues/52)
+- Published `collective.casestudy` and `@plone-collective/volto-casestudy` with trusted publishing: `repoplone release` prepares the release, and the `Release` workflow publishes the packages to PyPI and npm, read with the `packages` action of repoplone. CI reads the settings and the changed apps with the `settings` action of repoplone. @ericof [#53](https://github.com/collective/collective.casestudy/issues/53)
+- Upgrade the demo backend to Plone 6.2.4 and the Volto app to Volto 19.8.3. @ericof [#54](https://github.com/collective/collective.casestudy/issues/54)
+- The backend `Makefile` no longer echoes every command it runs, and the Volto image activates pnpm with `corepack prepare` alone, without the `corepack use` step. @ericof 
+
+
+#### Documentation
+
+- Published the documentation and the Storybook as one GitHub Pages site, with the Storybook under `/storybook/`, and wrote the documentation: tutorial, installation and configuration guides, reference and concepts, with screenshots from `make docs-screenshots`. The documentation builds with the virtual environment at the root of the repository. @ericof [#52](https://github.com/collective/collective.casestudy/issues/52)
+- Present Volto and Plone Aurora as the frontend choices, add a guide to install the Aurora add-on, and update the architecture for the shared package. @ericof [#55](https://github.com/collective/collective.casestudy/issues/55)
+- The documentation home page shows the backend installation in its own section, ahead of the choice between the Volto and Plone Aurora frontends. @ericof
 ## 2.0.0a6 (2026-11-30)
 
 ### collective.casestudy
