@@ -117,8 +117,10 @@ uvx --prerelease=allow repoplone release a
 
 Both packages use trusted publishing, so `repoplone release` uploads nothing.
 It bumps the versions, builds the change logs from the news fragments, tags the release, and creates the GitHub release.
-The GitHub release starts `.github/workflows/release.yml`, which reads the trusted packages with the `packages` action of repoplone and publishes them: `collective.casestudy` to PyPI and `@plone-collective/volto-casestudy` to npm.
+The GitHub release starts `.github/workflows/release.yml`, which reads the trusted packages with the `packages` action of repoplone, builds them all, and then publishes them: `collective.casestudy` to PyPI and `@plone-collective/volto-casestudy` to npm.
 Neither registry needs a token: each package has a trusted publisher for this repository, the workflow `release.yml`, and the environment `release`.
+A maintainer approves the release once, in that environment, after all the packages are built.
+That one approval covers every package.
 
 To publish a release again after a failure, run the workflow `Release` by hand from `main`, with the tag of the release.
 Versions already on a registry are skipped.

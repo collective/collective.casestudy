@@ -1,0 +1,1 @@
+Asks for the release approval once: every package is built first, then one publish job publishes them all. @ericof
