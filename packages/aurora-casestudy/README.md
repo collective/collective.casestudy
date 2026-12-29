@@ -16,7 +16,7 @@ It is the frontend of [`collective.casestudy`](https://pypi.org/project/collecti
 
 ## Requirements
 
-- Plone Aurora 1.0.0-alpha.38 or newer.
+- Plone Aurora 1.0.0-alpha.40 or newer.
 - [`collective.casestudy`](https://pypi.org/project/collective.casestudy/) installed on the Plone site.
 
 ## Install

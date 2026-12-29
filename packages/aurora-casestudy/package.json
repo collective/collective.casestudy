@@ -47,7 +47,7 @@
     "@plone-collective/casestudy": "workspace:^"
   },
   "peerDependencies": {
-    "@plone/aurora": ">=1.0.0-alpha.38 <2",
+    "@plone/aurora": ">=1.0.0-alpha.40 <2",
     "@plone/cmsui": ">=1.0.0-alpha.25 <2",
     "@plone/helpers": ">=2.0.0-alpha.12 <3",
     "@plone/layout": ">=1.0.0-alpha.17 <2",
