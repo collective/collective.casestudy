@@ -40,7 +40,7 @@ BIN_FOLDER=$(VENV_FOLDER)/bin
 
 # Environment variables to be exported
 export PYTHONWARNINGS := ignore
-export PYTHON_VERSION := 3.12
+export PYTHON_VERSION ?= 3.14
 export PLONE_VERSION := $(shell cat $(BACKEND_FOLDER)/version.txt)
 export DOCKER_BUILDKIT := 1
 

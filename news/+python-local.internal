@@ -1,0 +1,1 @@
+Use Python 3.14 by default for local development; pass `PYTHON_VERSION` to `make` to pick another version. @ericof
