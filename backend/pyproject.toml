@@ -48,9 +48,7 @@ test = [
 # The documentation in ../docs builds with the virtual environment of this app
 docs = [
     "graphviz",
-    # linkify-it-py 3.0.0 dropped the pretest() that markdown-it-py's linkify calls
-    "linkify-it-py<3",
-    "myst-parser",
+    "myst-parser[linkify]",
     "plone-sphinx-theme>=1.4.1",
     # required by sphinxcontrib.httpexample, remove when it migrates to
     # importlib. See https://github.com/collective/sphinxcontrib-httpexample/issues/106
